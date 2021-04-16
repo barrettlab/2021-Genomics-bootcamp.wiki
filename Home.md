@@ -1,4 +1,4 @@
-Welcome to the 2021-Genomics-bootcamp wiki!
+# Welcome to the 2021-Genomics-bootcamp wiki!
 
 # 2021-Genomics-bootcamp
 
