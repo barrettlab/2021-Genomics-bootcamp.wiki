@@ -83,6 +83,7 @@ done
 mkdir clean_output
 mv *clean* clean_output
 
+### Now, you can run FastQC again on the cleaned reads to compare with unprocessed reads
 
 ### If we want to get fancy like above when we used FASTQC:
 
