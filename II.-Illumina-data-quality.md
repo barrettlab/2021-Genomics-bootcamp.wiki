@@ -64,6 +64,42 @@ fastqc -f fastq -o ${output} ${file}
 done
 ```
 # 4. Quality and adapter trimming/filtering with bbduk
-[BBDUK](https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/)
+[BBDUK](https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/)<br>
+**Running bbduk:**
+```bash
+
+### Adapter trimming (do this first). Requires input of the adapter sequence, OR (here) a fasta file of the adapter(s)
+bbduk.sh in=reads_R1.fq in2=reads_R2.fq  out=clean_R1.fq out2=clean_R2.fq ref=adapters.fa ktrim=r k=23 mink=11 hdist=1 tpe tbo
+
+### This is fine for one pair of reads, but what if you want to trime/filter an entire directory of reads? 
+### Use a FOR Loop!
+
+for i in `ls -1 *_1.fastq | sed 's/_1.fastq//'`
+do
+bbduk.sh -Xmx1g in1=$i\_R1.fastq in2=$i\_R2.fastq out1=$i\_clean_R1.fastq out2=$i\_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+done
+
+### Move the cleaned reads to a new dir
+mkdir clean_output
+mv *clean* clean_output
+
+
+### If we want to get fancy like above when we used FASTQC:
+
+### make an output dir. I'm using the absolute path here, but if you are already in the target dir, you can use the relative path
+mkdir /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/clean_output
+
+### use an alias to identify the output dir
+output=/data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/clean_output
+
+### Disclaimer: I have not tried this yet!!!!!
+for i in /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/*.fastq
+do
+fastqc -f fastq -o ${output} ${file}
+bbduk.sh -Xmx1g in1=$i\_R1.fastq in2=$i\_R2.fastq out1=${output}/$i\_clean_R1.fastq out2=${output}/$i\_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
+done
+```
+
+
 
 
