@@ -53,7 +53,7 @@ fastqc 0103a*.fastq.gz
 ```bash
 for file in /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/*.fastq
 do
-fastqc -f fastq ${file}
+fastqc -f fastq.gz ${file}
 done
 ```
 
