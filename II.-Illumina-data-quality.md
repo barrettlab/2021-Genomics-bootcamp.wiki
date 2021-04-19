@@ -29,4 +29,6 @@ efcfffffcfeefffcffffffddf`feed]`]_Ba_^__[YBBBBBBBBBBRTT\]][]dddd`ddd^dddadd^BBBB
 [SRA](https://www.ncbi.nlm.nih.gov/sra)
 ```bash
 fastq-dump -X 2 SRR001666 --split-3
+### Read 2 spots for SRR001666
+### Written 2 spots for SRR001666
 ```
