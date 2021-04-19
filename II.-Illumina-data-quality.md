@@ -99,6 +99,56 @@ do
 bbduk.sh -Xmx1g in1=$i\_R1.fastq in2=$i\_R2.fastq out1=${output}/$i\_clean_R1.fastq out2=${output}/$i\_clean_R2.fastq ref=adapters.fa qtrim=rl trimq=10
 echo ""${sample}" reads processed"
 done
+
+### Getting fancier, we can make a 'samples' text file and use that with a loop to run a bunch of commands:
+
+### Get all the filenames of all files (stored in separate subdirectories) 
+find . -name "*.fastq.gz" > names.txt
+head names.txt
+
+
+./0114a_UT_L001-ds.c84cc551e3174952a130cf70267b1c80/0114a-UT_S72_L001_R2_001.fastq.gz
+./0116e_UT_L001-ds.6106adb48ecf4639b36188159441c31c/0116e-UT_S80_L001_R2_001.fastq.gz
+./0116e_UT_L001-ds.6106adb48ecf4639b36188159441c31c/0116e-UT_S80_L001_R1_001.fastq.gz
+./0110a_AZ_L001-ds.25f61b606ce84ac195ff4ead1578034c/0110a-AZ_S39_L001_R1_001.fastq.gz
+./0110a_AZ_L001-ds.25f61b606ce84ac195ff4ead1578034c/0110a-AZ_S39_L001_R2_001.fastq.gz
+./312a_CA_L001-ds.2a83413665cd4c0e98bfd18bb886ff7d/312a-CA_S18_L001_R1_001.fastq.gz
+./312a_CA_L001-ds.2a83413665cd4c0e98bfd18bb886ff7d/312a-CA_S18_L001_R2_001.fastq.gz
+./0120e_UT_L001-ds.606fce4a62a2462b89e1605fab4305b7/0120e-UT_S64_L001_R2_001.fastq.gz
+./0120e_UT_L001-ds.606fce4a62a2462b89e1605fab4305b7/0120e-UT_S64_L001_R1_001.fastq.gz
+
+
+### We want: '0114a_UT_R1'  --   Use awk to save these fields, using underscores as delimiters
+awk -F '_' '{print $1"_"$2"_"$6}' < names.txt > newnames.txt
+
+head newnames.txt
+
+./0114a_UT_R1
+./0114a_UT_R2
+./0116e_UT_R2
+./0116e_UT_R1
+./0110a_AZ_R1
+./0110a_AZ_R2
+./312a_CA_R1
+./312a_CA_R2
+./0120e_UT_R2
+./0120e_UT_R1
+
+
+### Now, use sed to get rid of the leading './'
+sed 's/\.\///g' < newnames.txt > newernames.txt
+
+
+0114a_UT_R1
+0114a_UT_R2
+0116e_UT_R2
+0116e_UT_R1
+0110a_AZ_R1
+0110a_AZ_R2
+312a_CA_R1
+312a_CA_R2
+0120e_UT_R2
+0120e_UT_R1
 ```
 
 
