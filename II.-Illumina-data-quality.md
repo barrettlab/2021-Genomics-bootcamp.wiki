@@ -53,8 +53,10 @@ fastqc 0103a*.fastq.gz
 ```bash
 ### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
 mkdir /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/fastqc_output
+
 ### use an alias to identify the output dir
 output=/data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/fastqc_output
+
 ### run the loop
 for file in /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/*.fastq
 do
