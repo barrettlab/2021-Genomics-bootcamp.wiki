@@ -23,3 +23,4 @@ efcfffffcfeefffcffffffddf`feed]`]_Ba_^__[YBBBBBBBBBBRTT\]][]dddd`ddd^dddadd^BBBB
     Line 2 is the raw sequence letters.<br>
     Line 3 begins with a '+' character and is optionally followed by the same sequence identifier (and any description) again.<br>
     Line 4 encodes the quality values for the sequence in Line 2, and must contain the same number of symbols as letters in the sequence.<br>
+**Notice the 6-letter barcode, unique to each sequencing library, in the @ and + headers**
