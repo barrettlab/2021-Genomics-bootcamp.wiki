@@ -63,5 +63,7 @@ do
 fastqc -f fastq -o ${output} ${file}
 done
 ```
+# 4. Quality and adapter trimming/filtering with bbduk
+[BBDUK](https://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/)
 
 
