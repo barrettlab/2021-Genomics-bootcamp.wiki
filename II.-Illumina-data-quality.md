@@ -3,7 +3,6 @@
 Illumina data are in a format called **FASTQ**
 
 [Illumina's explanation of FASTQ format](https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html)<br>
-[FASTQ at Wikipedia](https://en.wikipedia.org/wiki/FASTQ_format)
 
 The file extension is typically '.fastq' or 'fq'.  General FASTQ format:
 ```bash
@@ -19,7 +18,7 @@ TTAATTGGTAAATAAATCTCCTAATAGCTTAGATNTTACCTTNNNNNNNNNNTAGTTTCTTGAGATTTGTTGGGGGAGAC
 +HWI-EAS209_0006_FC706VJ:5:58:5894:21141#ATCACG/1
 efcfffffcfeefffcffffffddf`feed]`]_Ba_^__[YBBBBBBBBBBRTT\]][]dddd`ddd^dddadd^BBBBBBBBBBBBBBBBBBBBBBBB
 ```
-From Wikipedia:<br>
+[From Wikipedia](https://en.wikipedia.org/wiki/FASTQ_format):<br>
     Line 1 begins with a '@' character and is followed by a sequence identifier and an optional description (like a FASTA title line).<br>
     Line 2 is the raw sequence letters.<br>
     Line 3 begins with a '+' character and is optionally followed by the same sequence identifier (and any description) again.<br>
