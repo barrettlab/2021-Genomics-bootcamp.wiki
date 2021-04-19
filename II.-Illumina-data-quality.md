@@ -38,3 +38,16 @@ head SRR001666_1.fastq  SRR001666_2.fastq
 ###  Because SRA stores the read names as their own format, you can specify the original format:
 fastq-dump -X 2 SRR001666 --split-3 --origfmt
 ```
+# 3. Assessing data quality with FastQC
+[Here is a useful link](https://hbctraining.github.io/Intro-to-rnaseq-hpc-O2/lessons/02_assessing_quality.html)
+```bash
+fastqc --help                   # gives the options for running fastqc
+fastqc *.fq                     # use a wildcard to open all .fq files in a directory (DON'T do this for lots of files!!!)
+### example
+cd /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/
+ls -l
+fastqc 0103a*.fastq.gz
+### This will create a few files that you can now view, e.g. with firefox or a web browser (the .html file)
+```
+
+
