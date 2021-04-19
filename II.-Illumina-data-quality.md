@@ -32,3 +32,9 @@ fastq-dump -X 2 SRR001666 --split-3
 ### Read 2 spots for SRR001666
 ### Written 2 spots for SRR001666
 ```
+From the Wikipedia page:<br>
+```bash
+head SRR001666_1.fastq  SRR001666_2.fastq
+###  Because SRA stores the read names as their own format, you can specify the original format:
+fastq-dump -X 2 SRR001666 --split-3 --origfmt
+```
