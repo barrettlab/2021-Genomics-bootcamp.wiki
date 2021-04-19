@@ -19,8 +19,8 @@ TTAATTGGTAAATAAATCTCCTAATAGCTTAGATNTTACCTTNNNNNNNNNNTAGTTTCTTGAGATTTGTTGGGGGAGAC
 +HWI-EAS209_0006_FC706VJ:5:58:5894:21141#ATCACG/1
 efcfffffcfeefffcffffffddf`feed]`]_Ba_^__[YBBBBBBBBBBRTT\]][]dddd`ddd^dddadd^BBBBBBBBBBBBBBBBBBBBBBBB
 ```
-From Wikipedia:
-    Line 1 begins with a '@' character and is followed by a sequence identifier and an optional description (like a FASTA title line).
-    Line 2 is the raw sequence letters.
-    Line 3 begins with a '+' character and is optionally followed by the same sequence identifier (and any description) again.
-    Line 4 encodes the quality values for the sequence in Line 2, and must contain the same number of symbols as letters in the sequence.
+From Wikipedia:<br>
+    Line 1 begins with a '@' character and is followed by a sequence identifier and an optional description (like a FASTA title line).<br>
+    Line 2 is the raw sequence letters.<br>
+    Line 3 begins with a '+' character and is optionally followed by the same sequence identifier (and any description) again.<br>
+    Line 4 encodes the quality values for the sequence in Line 2, and must contain the same number of symbols as letters in the sequence.<br>
