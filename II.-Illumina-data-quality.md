@@ -50,6 +50,7 @@ fastqc 0103a*.fastq.gz
 ### This will create a few files that you can now view, e.g. with firefox or a web browser (the .html file)
 ```
 ## you can use a 'for' loop in UNIX to run FASTQC on all of your files, if they are in the same directory:
+```bash
 for file in /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/*.fastq
 do
 fastqc -f fastq ${file}
