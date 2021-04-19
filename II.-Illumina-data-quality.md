@@ -51,8 +51,8 @@ fastqc 0103a*.fastq.gz
 ```
 ## you can use a 'for' loop in UNIX to run FASTQC on all of your files, if they are in the same directory:
 ```bash
-### make an output dir
-mkdir fastqc_output
+### make an output dir. I'm using the absolute path here, but if you are already in the taget dir, you can use the relative path
+mkdir /data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/fastqc_output
 ### use an alias to identify the output dir
 output=/data/cbarrett/2020_07_06_C_striata_ISSRseq/FASTQ2x100_Generation_2020-07-03_20_49_50Z-276174951/fastqc_output
 ### run the loop
