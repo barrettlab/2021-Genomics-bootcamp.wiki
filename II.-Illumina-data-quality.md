@@ -149,6 +149,11 @@ sed 's/\.\///g' < newnames.txt > newernames.txt
 312a_CA_R2
 0120e_UT_R2
 0120e_UT_R1
+
+### Combine it all with a pipe (|)
+
+find . -name "*.fastq.gz" | awk -F '_' '{print $1"_"$2"_"$6}' | sed 's/\.\///g' > new_names.txt
+
 ```
 
 
