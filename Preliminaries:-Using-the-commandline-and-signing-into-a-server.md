@@ -7,3 +7,6 @@
 ### File transfer drag/drop applications:<br>
 #### [FileZilla -- for any platform](https://filezilla-project.org/)<br>
 #### [WinSCP -- a nice application for Windows users](https://winscp.net/eng/download.php)<br>
+### Text editors<br>
+#### [bbedit -- for mac users. You may already have this with you OS distribution.](https://www.barebones.com/products/bbedit/)<br>
+#### [Notepad++ -- no, not the native "notepad" application!](https://notepad-plus-plus.org/downloads/)<br>
