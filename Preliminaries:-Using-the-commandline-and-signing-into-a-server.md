@@ -10,3 +10,15 @@
 ## 3. Text editors<br>
 #### [bbedit -- for mac users. You may already have this with you OS distribution.](https://www.barebones.com/products/bbedit/)<br>
 #### [Notepad++ -- no, not the native "notepad" application!](https://notepad-plus-plus.org/downloads/)<br>
+
+## 4. OK, now you have your terminal application open. Now what? you should see the following:
+```bash
+[cfb0001.LSB5218] >
+
+### or something like that...
+```
+### Let's log into a server:
+```bash
+### General usage below. You will use YOUR username, my server address, etc.
+ssh username@servername.server.address.edu
+```
