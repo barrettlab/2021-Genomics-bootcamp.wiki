@@ -21,4 +21,11 @@
 ```bash
 ### General usage below. You will use YOUR username, my server address, etc.
 ssh username@servername.server.address.edu
+
+### Now, enter your case-sensitive password.
+### Once you have successfully logged in, to may need to type:
+bash
+
+### This will enter you into the bash shell (before you might have just been in the Linux system but not in bash)
+```
 ```
