@@ -58,6 +58,7 @@ You can simply copy/paste this into a text file, edit, and call it 'config.txt' 
 <br>
 Here is an example from my own use:<br>
 <br>
+
 ```bash
 Project:
 -----------------------
@@ -96,8 +97,10 @@ Insert Range          = 1.9
 Insert Range strict   = 1.3
 Use Quality Scores    = no
 ```
+
 <br>
 You can also run NOVOplasty in **batch mode**:<br>
+<br>
 Here is what the batch file looks like (batch_file.txt). Edit this just like you would a config file, and then refer to it in the config file.<br>
 <br>
 ```bash
