@@ -167,10 +167,11 @@ Insert Range strict   = 1.3
 Use Quality Scores    = no
 ```
 
-<br>
 ### To run NOVOPlasty, make sure your batch, config, seed, and reads are in the same place, or specify their absolute paths.<br>
+
 <br>
-### Simply type the line below. Note: you may need to type 'perl' before the script.<br>
+
+###Simply type the line below. Note: you may need to type 'perl' before the script.<br>
 
 ```bash
 NOVOPlasty4.3.1.pl -c config.txt
