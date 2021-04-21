@@ -103,6 +103,7 @@ You can also run NOVOplasty in **batch mode**:<br>
 <br>
 Here is what the batch file looks like (batch_file.txt). Edit this just like you would a config file, and then refer to it in the config file.<br>
 <br>
+
 ```bash
 Project1
 /path/to/seed_file/Seed1.fasta
