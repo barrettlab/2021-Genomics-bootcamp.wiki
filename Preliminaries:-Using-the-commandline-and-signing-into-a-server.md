@@ -88,11 +88,12 @@ cd /usr/local/bin     # This is where we keep our binaries, the compiled, execut
 cd /data              # This is where we store everyones' data
 cd /data/cbarrett     # This is where I store my data
 cd /data/cbarrett [press tab twice]   # This will list all the subdirs of /data/cbarrett
-
+```
 ## 6. SUDO -- this is a really important thing to do in linux, e.g. Ubuntu linux.
+```bash
 sudo                   # To see some options
-sudo [some_command]    # Enter your login password. This will give you permission to do things like modify files and run software
-                       # It is really just a security thing, giving you elevated permissions to run admin tasks
+sudo [some_command]    # Enter your login password. This will give you permission to do things like modify files and run software                                                        # It is really just a security thing, giving you elevated permissions to run admin tasks
+
 ```
 ### [Some more information on sudo](https://linuxize.com/post/sudo-command-in-linux/)
 
