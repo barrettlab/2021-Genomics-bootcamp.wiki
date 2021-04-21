@@ -8,7 +8,48 @@
 [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)<br>
 
 # 1. Seed and assemble: de novo plastome assembly with [NOVOplasty](https://github.com/ndierckx/NOVOPlasty)<br>
+### NOVOplasty is a perl script that requires three files (or more, optionally):<br>
+i.   Your reads (either R1.fastq + R2.fastq, or a "shuffled" R1R2.fastq file)<br>
+ii.  A "seed," for example a closely related rbcL sequence from Genbank<br>
+iii. A configuration file. This is just a manually edited text file pointing to your reads, the seed, etc., and supplying some parameters.
+```bash
+Project:
+-----------------------
+Project name          = batch:/path/to/batch_file.txt
+Type                  = mito
+Genome Range          = 12000-20500
+K-mer                 = 39
+Max memory            = 11
+Extended log          =
+Save assembled reads  =
+Seed Input            = batch
+Reference sequence    =
+Variance detection    = 
+Chloroplast sequence  =
 
+Dataset 1:
+-----------------------
+Read Length           = 151
+Insert size           = 412
+Platform              = illumina
+Single/Paired         = PE
+Combined reads        = 
+Forward reads         = batch
+Reverse reads         = batch
+
+Heteroplasmy:
+-----------------------
+MAF                   = 
+HP exclude list       = 
+PCR-free              = 
+
+Optional:
+-----------------------
+Insert size auto      = yes
+Insert Range          = 1.9
+Insert Range strict   = 1.3
+Use Quality Scores    = no
+```
 
 
 # 2. Assemble, orient, and verify whole plastid genome sequences with [Fast-Plast](https://github.com/mrmckain/Fast-Plast)<br>
