@@ -12,9 +12,13 @@
 i.   Your reads (either R1.fastq + R2.fastq, or a "shuffled" R1R2.fastq file)<br>
 ii.  A "seed," for example a closely related rbcL sequence from Genbank<br>
 iii. A configuration file. This is just a manually edited text file pointing to your reads, the seed, etc., and supplying some parameters.<br>
+
 <br>
+
 Here is an example config file (e.g. config.txt)<br>
+
 <br>
+
 ```bash
 Project:
 -----------------------
@@ -166,7 +170,8 @@ Use Quality Scores    = no
 <br>
 ### To run NOVOPlasty, make sure your batch, config, seed, and reads are in the same place, or specify their absolute paths.<br>
 <br>
-### Simply type:
+### Simply type:<br>
+
 ```bash
 NOVOPlasty4.3.1.pl config.txt
 ```
