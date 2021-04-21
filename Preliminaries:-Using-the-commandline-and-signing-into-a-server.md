@@ -1,9 +1,10 @@
 # How to sign into a server<br>
 ## 1. The first thing you will need is a terminal application<br>
 ### A. Mac users, you have this already (Terminal). Finder > Terminal
-### B. Windows users, you have several options. I prefer MobaXterm, and PuTTy.
+### B. Windows users, you have several options. I prefer MobaXterm, PuTTy, or GitBash.
 #### [PuTTy](https://www.putty.org/)<br>
 #### [MobaXterm -- has a nice little window built in!](https://mobaxterm.mobatek.net/)<br>
+#### [GitBash](https://git-scm.com/downloads)<br>
 ## 2. File transfer drag/drop applications:<br>
 #### [FileZilla -- for any platform](https://filezilla-project.org/)<br>
 #### [WinSCP -- a nice application for Windows users](https://winscp.net/eng/download.php)<br>
