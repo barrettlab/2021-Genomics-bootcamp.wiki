@@ -50,19 +50,22 @@ ls
 ls -l
 ls -a
 touch file1.txt
+ls
 cp file1.txt file2.txt
+ls
 mv file2.txt file3.txt
-ls   # to see what just happened
+ls   # to see what just happened -- how does it compare to 'cp'?
 head file1.txt # this is a blank file!
 echo "How's it going?" >> file1.txt
 head file1.txt
 cat file1.txt
 echo "ATGGTGACGTGCAAACGTGTGTGTGTGTGTGTG" > file2.txt
+head file2.txt
 cat file1.txt file2.txt > file3.txt ; head file3.txt
 less file3.txt    # press 'q' to quit
 top   # list all current processes. This allows you to check who is running what. press 'q' to exit.
 htop  # A super fancy version of top. Use this to monitor RAM usage across multiple cores on a server. Press 'F10' button to exit
-kill ### Don't enter this, but this is how you stop a particular process
+# kill ### DON'T enter this now, but this is how you stop a particular process
 ln   #make links between files
 pwd
 cd ..
@@ -71,7 +74,7 @@ pwd
 cd -
 pwd
 mkdir new_directory
-ls new directory
+ls new_directory
 
 
 
