@@ -163,6 +163,14 @@ Insert Range strict   = 1.3
 Use Quality Scores    = no
 ```
 
+<br>
+### To run NOVOPlasty, make sure your batch, config, seed, and reads are in the same place, or specify their absolute paths.<br>
+<br>
+### Simply type:
+```bash
+NOVOPlasty4.3.1.pl config.txt
+```
+
 # 2. Assemble, orient, and verify whole plastid genome sequences with [Fast-Plast](https://github.com/mrmckain/Fast-Plast)<br>
 
 
