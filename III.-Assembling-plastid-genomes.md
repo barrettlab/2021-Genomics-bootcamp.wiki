@@ -100,6 +100,22 @@ Use Quality Scores    = no
 You can also run NOVOplasty in **batch mode**:<br>
 Here is what the batch file looks like (batch_file.txt). Edit this just like you would a config file, and then refer to it in the config file.<br>
 <br>
+```bash
+Project1
+/path/to/seed_file/Seed1.fasta
+/path/to/reads/reads_1a.fastq
+/path/to/reads/reads_2a.fastq
+Project2
+/path/to/seed_file/Seed2.fasta
+/path/to/reads/reads_1b.fastq
+/path/to/reads/reads_2b.fastq
+Project3
+/path/to/seed_file/Seed3.fasta
+/path/to/reads/reads_1c.fastq
+/path/to/reads/reads_2c.fastq
+# etc...
+```
+<br>
 Just fill in "batch" for the seed and the read files:<br>
 <br>
 ```bash
