@@ -11,7 +11,10 @@
 ### NOVOplasty is a perl script that requires three files (or more, optionally):<br>
 i.   Your reads (either R1.fastq + R2.fastq, or a "shuffled" R1R2.fastq file)<br>
 ii.  A "seed," for example a closely related rbcL sequence from Genbank<br>
-iii. A configuration file. This is just a manually edited text file pointing to your reads, the seed, etc., and supplying some parameters.
+iii. A configuration file. This is just a manually edited text file pointing to your reads, the seed, etc., and supplying some parameters.<br>
+<br>
+Here is an example config file (e.g. config.txt)<br>
+<br>
 ```bash
 Project:
 -----------------------
