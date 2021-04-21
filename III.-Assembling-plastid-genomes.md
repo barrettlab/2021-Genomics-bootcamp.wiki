@@ -15,6 +15,86 @@ iii. A configuration file. This is just a manually edited text file pointing to 
 ```bash
 Project:
 -----------------------
+Project name          = Mitochondrial_genome_assembly_01
+Type                  = mito
+Genome Range          = 12000-20500
+K-mer                 = 39
+Max memory            = 11
+Extended log          =
+Save assembled reads  =
+Seed Input            = seed.fasta
+Reference sequence    =
+Variance detection    = 
+Chloroplast sequence  =
+
+Dataset 1:
+-----------------------
+Read Length           = 151
+Insert size           = 412
+Platform              = illumina
+Single/Paired         = PE
+Combined reads        = 
+Forward reads         = R1.fq.gz
+Reverse reads         = R2.fq.gz
+
+Heteroplasmy:
+-----------------------
+MAF                   = 
+HP exclude list       = 
+PCR-free              = 
+
+Optional:
+-----------------------
+Insert size auto      = yes
+Insert Range          = 1.9
+Insert Range strict   = 1.3
+Use Quality Scores    = no
+```
+You can simply copy/paste this into a text file, edit, and call it 'config.txt' but possibly something more specific.<br>
+Here is an example from my own use:<br>
+```bash
+Project:
+-----------------------
+Project name          = Hexalectris_warnockii_plastome
+Type                  = chloro
+Genome Range          = 50000-160000
+K-mer                 = 41
+Max memory            = 
+Extended log          =
+Save assembled reads  =
+Seed Input            = rps14_seed.fasta
+Reference sequence    =
+Variance detection    = 
+Chloroplast sequence  =
+
+Dataset 1:
+-----------------------
+Read Length           = 101
+Insert size           = 412
+Platform              = illumina
+Single/Paired         = PE
+Combined reads        = 
+Forward reads         = Hexalectris_warnockii_R1.fq.gz
+Reverse reads         = Hexalectris_warnockii_R2.fq.gz
+
+Heteroplasmy:
+-----------------------
+MAF                   = 
+HP exclude list       = 
+PCR-free              = 
+
+Optional:
+-----------------------
+Insert size auto      = yes
+Insert Range          = 1.9
+Insert Range strict   = 1.3
+Use Quality Scores    = no
+```
+
+
+```bash
+Project:
+-----------------------
 Project name          = batch:/path/to/batch_file.txt
 Type                  = mito
 Genome Range          = 12000-20500
@@ -50,7 +130,6 @@ Insert Range          = 1.9
 Insert Range strict   = 1.3
 Use Quality Scores    = no
 ```
-
 
 # 2. Assemble, orient, and verify whole plastid genome sequences with [Fast-Plast](https://github.com/mrmckain/Fast-Plast)<br>
 
