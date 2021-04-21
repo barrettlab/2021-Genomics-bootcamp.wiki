@@ -168,9 +168,6 @@ Use Quality Scores    = no
 ```
 
 ### To run NOVOPlasty, make sure your batch, config, seed, and reads are in the same place, or specify their absolute paths.<br>
-
-<br>
-
 ###Simply type the line below. Note: you may need to type 'perl' before the script.<br>
 
 ```bash
