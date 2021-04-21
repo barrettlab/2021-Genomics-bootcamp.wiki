@@ -118,9 +118,11 @@ Project3
 /path/to/reads/reads_2c.fastq
 # etc...
 ```
+
 <br>
 Just fill in "batch" for the seed and the read files:<br>
 <br>
+
 ```bash
 Project:
 -----------------------
