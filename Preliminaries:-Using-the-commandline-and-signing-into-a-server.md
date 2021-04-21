@@ -75,6 +75,35 @@ cd -
 pwd
 mkdir new_directory
 ls new_directory
+```
+
+## 5. Some important places in the directory structure
+```bash
+pwd             # where am I?
+cd ~            # go to home folder
+cd /            # go to the ROOT of the directory structure
+cd /home/cbarrett     # The absolute path to your home folder. This always leads with the ROOT '/'
+cd /usr/local/src     # We typically use this folder to store source code before compiling new software. Download new software here
+cd /usr/local/bin     # This is where we keep our binaries, the compiled, executable software
+cd /data              # This is where we store everyones' data
+cd /data/cbarrett     # This is where I store my data
+cd /data/cbarrett [press tab twice]   # This will list all the subdirs of /data/cbarrett
+
+## 6. SUDO -- this is a really important thing to do in linux, e.g. Ubuntu linux.
+sudo                   # To see some options
+sudo [some_command]    # Enter your login password. This will give you permission to do things like modify files and run software
+                       # It is really just a security thing, giving you elevated permissions to run admin tasks
+```
+### [Some more information on sudo](https://linuxize.com/post/sudo-command-in-linux/)
+
+
+
+
+
+
+
+
+
 
 
 
