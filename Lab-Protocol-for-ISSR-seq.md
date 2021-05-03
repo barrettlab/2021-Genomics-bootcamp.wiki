@@ -5,6 +5,41 @@ a. Isolated genomic DNA was diluted to **20ng/ul** before proceeding. This can b
 
 b. First, test multiple primer motifs (from the University of British Columbia (Pharmawati et al. 2005)) on selected samples to determine which should be used for amplification.  
 
+## A list of primer motifs we typically use (non-exhaustive, you can design your own!):
+
+ISSR primer | Motif
+----------- | -----
+**anchored** | **motifs**
+813 | (CT)8T
+814 | (CT)8A
+815 | (CT)8G
+817 | (CA)8A
+820 | (GT)8T
+824 | (TC)8G
+826 | (AC)8C
+834 | (AG)8YT
+836 | (AG)8YA
+840 | (GA)8YT
+843 | (CT)8RA
+845 | (CT)8RG
+848 | (CA)8RG
+855 | (AC)8YT
+856 | (AC)8YA
+857 | (AC)8YG
+858 | (AC)8RT
+859 | (TG)8RC
+860 | (TG)8RA
+**unanchored** | **motifs**
+868 | (GAA)6
+873 | (GACA)4
+caa5 | (CAA)5
+cag5 | (CAG)5
+gtt5 | (GTT)5
+gat5 | (GAT)5
+cat5 | (CAT)5
+
+<br>
+
 c. Choose 2-4 accessions from different populations as a panel to test all primers. ** ALWAYS** run a negative control, and a positive if you have previous samples that worked well.
 
 d. The PCR reaction and conditions are below.
