@@ -83,7 +83,7 @@ Optional: You may want to try multiple primers in a single reaction as well, as 
 
 # II. Overview of Full-Project ISSR PCR Amplification
 
-a. **PCR**. Using the ISSR primers that were chosen from the panel study, a PCR will need to be run for each sample with each primer. This can easily be set up with a single 96-well plate. (e.g. 1 sample x 8 primers = 8 PCRs; 96 samples x 8 primers = 8 individual PCR plates, one per primer master mix).  
+a. **PCR**. Using the ISSR primers that were chosen from the panel study, a PCR will need to be run for each sample with each primer. This can easily be set up with a single 96-well plate. (e.g. 1 sample x 8 primers = 8 PCRs; 96 samples x 8 primers = 8 individual PCR plates, e.g. **one plate per primer master mix**).  
 
 b. **Gel**. After PCR, products can be run on an a **1% agarose gel** to show amplification.  
 
