@@ -45,28 +45,32 @@ c. Choose 2-4 accessions from different populations as a panel to test all prime
 d. The PCR reaction and conditions are below.
 
 ## ISSR PCR Reaction: 
-```bash
+
 
 10ul reactions:
+Volume | Reagent
+------ | -------
+5 ul | 2 x PCR Master Mix
+2.5 ul | H20
+1 ul | Single ISSR primer
+0.5 ul | Betaine
+1 ul | DNA (diluted to 20ng/ul)
 
-5 ul		2 x PCR Master Mix
-2.5 ul		H20
-1 ul 		Single ISSR primer
-0.5 ul		Betaine
-1 ul 		DNA (diluted to 20ng/ul)
+<br>
 
-```
+
 ## Thermocycler Conditions:
-```bash
 
-95°C – 4min
-94°C – 30s
-50°C – 45s       x 30 cycles
-72°C – 2min
-72°C – 10min
-4°C – hold
+Temperature | Time
+----------- | ----
+95°C | 4 min
+94°C | 30 sec
+50°C | 45 sec x 30 cycles
+72°C | 2 min
+72°C | 10 min
+4°C | hold
 
-```
+<br>
 
 e. After amplification, all products should be run on a **1% agarose gel** to visualize banding.  
 
