@@ -269,57 +269,100 @@ h. Place on magnetic plate and transfer **7.6 ul of supernatant** to a thin-wall
 
 # VII. Library Amplification
 
-Library Amplification Master Mix
-Reagent	ul per reaction
-HiFi PCR Master Mix (2X)	10
-Primer Mix	1.5 ul + (NOT for Illumina - skip)
-+ 1.5 each i5 & I7 
-(sample-specific dual barcodes)
-Total	13
+## Library Amplification Master Mix
 
-Library amplification thermocycler program – set heated lid to 105°C.
-Step	Temperature	Time	Cycles
-1	98°C	2 minutes	1
-2	98°C	20 seconds	varies
-3	60°C	30 seconds	
-4	72°C	30 seconds	
-5	72°C	1 minute	1
-6	4°C	Hold	
+Reagent | ul per reaction (1x)
+------- | ---------------
+HiFi PCR Master Mix (2X) | 10
+Primer Mix | 1.5 ul each i5 & I7 (3 ul total, sample-specific dual barcodes)
+Total | 13
 
-Add 10 ul of the library amplification master mix to each tube – pipette mix and store on ice.
-Pulse spin tubes and proceed immediately to amplification.
-After completion, proceed immediately to post-amplification cleanup.
+<br>
 
-Library Amplification Cleanup
-Equilibrate AMPure XP beads to room temperature -- ~ 20 minutes.
-Vortex beads and add 20 ul (1X) to each ligation sample – pipette mix.
-Incubate at room temperature for 5 minutes.
-Pellet beads using the magnetic plate, and discard supernatant.
-Remove from magnetic plate.
-Wash beads with 200 ul of fresh 80% ethanol.
-Place on magnetic plate and allow beads to air-dry -- ~ 5-10 minutes.
-Resuspend beads in 19.2 ul of 10 mM Tris-HCL, pH 8.0.  If pellets are cracking, add Tris-HCL to dry pellets until all are dry.  Add Tris-HCL and let sit for 2 minutes to soften pellets.
-Place on magnetic plate and transfer 17.6 ul of supernatant to tube for storage.
-Samples can now be stored at -20°C.
+## Library amplification thermocycler program – set heated lid to 105°C.
+Step | Temperature | Time | Cycles
+---- | ----------- | ---- | ------
+1 | 98°C | 2 min | 1
+2 | 98°C | 20 sec 
+3 | 60°C | 30 sec | varies, but usually XX cycles
+4 | 72°C | 30 sec | 
+5 | 72°C | 1 min | 1
+6 | 4°C | Hold	 | 
 
-KAPA HiFi HotStart Library Amplification Kit Protocol
-This protocol is intended for library re-amplification if concentrations are too low, not for building libraries.  Note the primer mix used in this protocol is the primer mix from the SparQ protocol that is not used for building libraries.
+<br>
 
-Reaction mix (25 ul rxns):
-	12.5 ul KAPA Master Mix
-	.75 ul primer mix (from SparQ kit)
-	11.75 ul Adapter Ligated DNA (Library)*
-	* can use 5.875 ul of DNA and 5.875 ul of molecular water if library sample is small.
+a. Add 10 ul of the library amplification master mix to each tube – pipette mix and store on ice.
 
-Thermocycler settings:
-		98C		45 sec
-10-18 cycles:  98C 		15 sec
-		60C		30 sec
-		72C		30 sec
-		72C 		1 min
-		4C		 Hold
-	*10-18 cycles depending on your start concentration.  For very low concentrations, 	increase the number of cycles.
+b. Pulse-spin tubes and proceed **immediately** to amplification.
 
-Qubit and gel to check for successful amplification.
+c. After completion of the thermal cycle, proceed **immediately** to post-amplification cleanup.
+
+# VIII. Library Amplification Cleanup
+
+a. Equilibrate AMPure XP beads to room temperature -- ~ 20 minutes.
+
+b. Vortex beads and add 20 ul (1X) to each ligation sample – pipette mix.
+
+c. Incubate at room temperature for 5 minutes.
+
+d. Pellet beads using the magnetic plate, and discard supernatant.
+
+e. Remove from magnetic plate.
+
+f. Wash beads with 200 ul of fresh 80% ethanol.
+
+g. Place on magnetic plate and allow beads to air-dry -- ~ 5-10 minutes.
+
+h. Resuspend beads in 19.2 ul of 10 mM Tris-HCL, pH 8.0.  If pellets are cracking, add Tris-HCL to dry pellets until all are dry.  Add Tris-HCL and let sit for 2 minutes to soften pellets.
+
+i. Place on magnetic plate and transfer **17.6 ul of supernatant** to tube for storage.
+**Samples can now be stored at -20°C**
+
+j. Run a 1% agarose gel for all libraries. 
+
+k. Quantify with Qubit 
+
+# IX. KAPA HiFi HotStart Library Amplification Kit Protocol
+
+## This protocol is intended for library re-amplification if concentrations are too low, **not** for building libraries.  Note the primer mix used in this protocol is the **general primer mix from the SparQ protocol**, not the barcoded primers used for building libraries.
+
+a. Set up the reactions.
+
+## Reaction mix (25 ul rxns):
+
+Volume | Reagent
+------ | -------
+12.5 ul | KAPA Master Mix
+0.75 ul | primer mix (from SparQ kit)
+11.75 ul | Adapter Ligated DNA (Library)*
+
+<br>	
+
+*can use 5.875 ul of DNA and 5.875 ul of molecular water if library sample is small.
+
+## Thermocycler settings:
+
+Temperature | Time
+----------- | ----
+98C | 45 sec
+98C | 15 sec
+60C | 30 sec 10-18 cycles:  
+72C | 30 sec
+72C | 1 min
+4C | Hold
+
+<br>
+
+*10-18 cycles depending on your start concentration.  For very low concentrations, increase the number of cycles.
+
+Run Qubit and gel to check for successful amplification.
+
+# X. Final library pooling
+
+a. Pool all libraries at equimolar concentration
+
+b. Submit for QC and sequencing at the WVU Genomics Core. This involves a run on the Bioanalyzer to quantify fragment size and concentration. There may need to be some size selection. We can do all this for you at WVU!
+
+c. Send to the sequencer.
  
 
