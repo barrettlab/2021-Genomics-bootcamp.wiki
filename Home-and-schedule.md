@@ -80,7 +80,8 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 ### - 9-10:30am, or before workshop: introduction to CPING projects and hub structure
 
 ### *Watch from: 1h 35m – 1h 55m 30s:
-### https://drive.google.com/file/d/1PvRDMJeskcie4sZaPDFFzQH5LzQsKzEw/view?usp=sharing
+
+### hhttps://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing
 
 ### - 10:30-11am: participant introductions
 
@@ -90,7 +91,8 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 ## Afternoon:
 
 ### - introduction to common genomics workflows video (from 2020 Botany Intro to HTS workshop): **Watch from: Start – 1h 35m**
-### https://drive.google.com/file/d/1PvRDMJeskcie4sZaPDFFzQH5LzQsKzEw/view?usp=sharing
+
+### https://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing
 
 ### -2-4pm: Practice following the Github Wiki: 
 
@@ -127,7 +129,8 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 ## Morning:
 
 ### - 9am-9:30am or night before: ISSR-seq – Watch Craig’s Botany2020 Virtual talk
-### https://drive.google.com/file/d/1AvFOMrist0YvGz3iXVlAB_l2UjmGZqHt/view?usp=sharing
+
+### https://drive.google.com/file/d/17orQiTyfZJ-qfOoIVqS0gsiwueHyuMdH/view?usp=sharing
 
 ## ISSRseq + library prep protocol:
 ### https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/Lab-Protocol-for-ISSR-seq
@@ -190,7 +193,9 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 ### -7PM (or TBD based on preferences) -- Invasive species trivia night! 
 ### Virtual beer will be provided.
 
-## Reading for day 4: Chown et al. (2014) “Biological invasions, climate change, and genomics” https://onlinelibrary.wiley.com/doi/10.1111/eva.12234
+## Reading for day 4: Chown et al. (2014) “Biological invasions, climate change, and genomics” 
+
+### https://onlinelibrary.wiley.com/doi/10.1111/eva.12234
 
 
 
