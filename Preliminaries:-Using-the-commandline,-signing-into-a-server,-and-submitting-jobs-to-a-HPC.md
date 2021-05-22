@@ -97,6 +97,10 @@ sudo [some_command]    # Enter your login password. This will give you permissio
 ```
 ### [Some more information on sudo](https://linuxize.com/post/sudo-command-in-linux/)
 
+# Submitting jobs to a High Performance Computing cluster
+
+### [Dhanu's GitHub site: HPC job submission](https://github.com/DR-genomics/Genomics-pipelines/wiki/Job-submission-in-HPC-cluster)
+
 
 
 
