@@ -8,9 +8,9 @@
 
 # WVU CPING Genomics training workshop
 
-## Tuesday, June 1-Saturday, June 5, 2021
+## Tuesday, June 1- June 4, 2021
 
-## (Year 2) 5-day Virtual Workshop for Regional PIs
+## (Year 2) 4-day Virtual Workshop for Regional PIs
 
  
 ## Participants, WVU:
@@ -72,7 +72,7 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 
  
 
-# Day 1: Monday June 1, 2021
+# Day 1: Tuesday June 1, 2021
 
 
 ## Morning:
@@ -123,7 +123,7 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 
 
  
-# Day 2: Tuesday June 2, 2021
+# Day 2: Wednesday June 2, 2021
 
 
 ## Morning:
@@ -235,7 +235,7 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 
 
 
-# Day 5: Monday, June 7
+# Day 5: **Date TBD, after bootcamp**
 
 
 ## Morning:
