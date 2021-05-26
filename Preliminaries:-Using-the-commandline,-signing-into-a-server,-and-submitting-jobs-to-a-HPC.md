@@ -28,7 +28,11 @@ ssh username@servername.server.address.edu
 bash
 
 ### This will enter you into the bash shell (before you might have just been in the Linux system but not in bash)
+### to log off, type 'exit'
 ```
+
+## [Logging into ‘myco’ (the Barrett Lab server) and a HPC cluster: this is a short video by Dhanu Ramachandran, our CPING postdoc.](https://drive.google.com/file/d/1XBrYKiYUAhHE8LM6G032xCjJYCKbhLpK/view?usp=sharing)
+
 ### Now, try out the following commands:
 
 ```bash
