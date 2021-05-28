@@ -81,7 +81,7 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 
 ### *Watch from: 1h 35m – 1h 55m 30s:
 
-### hhttps://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing
+### [Intro to CPING hub structure, people, and projects](https://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing)
 
 ### - 10:30-11am: participant introductions
 
@@ -92,17 +92,18 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 
 ### - introduction to common genomics workflows video (from 2020 Botany Intro to HTS workshop): **Watch from: Start – 1h 35m**
 
-### https://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing
+### [Genomics workflows](https://drive.google.com/file/d/1xVkToRUOjhCIinjBiV8fQCNBd-T1XNoB/view?usp=sharing)
 
 ### -2-4pm: Practice following the Github Wiki: 
 
-### a. Commandline:
-###  https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/Preliminaries:-Using-the-commandline-and-signing-into-a-server
+### a. Logging into ‘myco’ (the Barrett Lab server): this is a short video by Dhanu Ramachandran, our CPING postdoc. (https://drive.google.com/file/d/1XBrYKiYUAhHE8LM6G032xCjJYCKbhLpK/view?usp=sharing)
 
-### b. Getting started with UNIX:
-### https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-with-UNIX
+### b. Commandline (self-guided):
+https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/Preliminaries:-Using-the-commandline-and-signing-into-a-server
 
-### -4-5pm: introduction to UNIX (basic UNIX commands, connecting to an HPC); day 1 debriefing
+### c. Getting started with UNIX (self-guided):
+https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-with-UNIX
+
 
 
 ## Evening:
