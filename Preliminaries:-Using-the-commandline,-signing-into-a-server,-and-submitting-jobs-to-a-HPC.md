@@ -105,6 +105,48 @@ sudo [some_command]    # Enter your login password. This will give you permissio
 
 ### [Dhanu's GitHub site: HPC job submission](https://github.com/DR-genomics/Genomics-pipelines/wiki/Job-submission-in-HPC-cluster)
 
+# 8. Setting up your $PATH: Telling UNIX where to find installed software
+## Two choices:
+## A. Simply copy & paste the code below
+
+```bash
+export PATH=/usr/local/bin:$PATH
+export PATH=/usr/bin:$PATH
+export PATH=/usr/local/src:$PATH
+export PATH=/usr/local/src/ncbi-blast-2.10.1+/bin:$PATH
+export PATH=/data/mmckain/Fast-Plast:$PATH
+source ~/.bashrc
+```
+
+## B. Edit your .bashrc file and paste in the text below, then save
+
+```bash
+sudo nano ~/.bashrc         
+### This is your bashrc profile, which tells UNIX where to look for software
+```
+
+
+```bash
+export PATH=/usr/local/bin:$PATH
+export PATH=/usr/bin:$PATH
+export PATH=/usr/local/src:$PATH
+export PATH=/usr/local/src/ncbi-blast-2.10.1+/bin:$PATH
+export PATH=/data/mmckain/Fast-Plast:$PATH
+```
+
+Then type:
+
+```bash
+source ~/.bashrc
+```
+
+Save and exit:
+
+```bash
+ctrl+X
+### To save and exit
+```
+
 
 
 
