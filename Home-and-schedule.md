@@ -137,7 +137,9 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 ### https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/Lab-Protocol-for-ISSR-seq
 
 ### - Begin ISSR-seq ~10am
-### Video protocol link: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+### [YouTube Video protocol link](https://www.youtube.com/watch?v=MTclCwkQ7SA)
+### [On CPING website](https://www.invasiongenomics.com/dna.html)
+
 •	Dilute gDNAs to 20 ng/ul
 
 •	Set up PCR plate with master mix
@@ -161,9 +163,9 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 
 ### *this will involve previously generated data, lots of options here
 
-## Reading for Day 3: Andermann et al., 2020: “A Guide to Carrying Out a Phylogenomic Target Sequence Capture Project” 
+## Reading for day 3: Chown et al. (2014) “Biological invasions, climate change, and genomics”
 
-### https://www.frontiersin.org/articles/10.3389/fgene.2019.01407/full
+### https://onlinelibrary.wiley.com/doi/10.1111/eva.12234
 
 
 
@@ -179,7 +181,9 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 
 ### -Illumina library preps, part I: gDNA quantification with Qubit, fragmentation and adapter ligation, bead cleanups 
 
-## Video protocol link: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+## [YouTube Video protocol link](https://www.youtube.com/watch?v=9BEg9CQu_48) 
+## [On CPING website](https://www.invasiongenomics.com/dna.html)
+
 
 •	Preps will be conducted either on gDNA OR on ISSRseq pooled amplicons, depending on your particular project!
 
@@ -194,9 +198,8 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 ### -7PM (or TBD based on preferences) -- Invasive species trivia night! 
 ### Virtual beer will be provided.
 
-## Reading for day 4: Chown et al. (2014) “Biological invasions, climate change, and genomics” 
-
-### https://onlinelibrary.wiley.com/doi/10.1111/eva.12234
+## Reading for Day 4: Andermann et al., 2020: “A Guide to Carrying Out a Phylogenomic Target Sequence Capture Project” 
+### https://www.frontiersin.org/articles/10.3389/fgene.2019.01407/full
 
 
 
@@ -214,21 +217,21 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 
 ### - sequence capture video (~3min): 
 ### https://www.youtube.com/watch?v=VsXAbF972xk
-
+## [Sequence capture & reduced representation presentation](https://www.youtube.com/watch?v=tTxHwTD1ed4)
 ### - 10:30-11:30am: Group discussion with Sam Skibicki, PhD student in Barrett lab using sequence capture in Asteraceae
 
 
 ## Afternoon:
 
-### - 1-2pm: talk about metabarcoding?  (I know Pamela is interested, so could be useful!)
-### - 2-5pm: data analysis on HPC (plastid genome assembly, alignment, phylogeny reconstruction), day 4 debriefing
+### - 1-2pm: talk about metabarcoding? (Hana, Craig, Regional PIs)
+### - - 2-5pm: data analysis on server (plastid genome assembly, alignment, phylogeny reconstruction), day 4 debriefing (Barrett Lab, Regional PIs)
 
 ### *this will involve previously generated data, lots of options here
 
 
 ## Evening:
 
-### Reading for Day 5 (over the weekend, for Monday): Braasch et al. 2019. “Expansion history and environmental suitability shape effective population size in a plant invasion”
+### Reading for Day 5 (over the weekend): Braasch et al. 2019. “Expansion history and environmental suitability shape effective population size in a plant invasion”
 
 ### https://onlinelibrary.wiley.com/doi/pdf/10.1111/mec.15104
 
