@@ -40,7 +40,9 @@ Michael Sundue (University of Vermont) & River Pasquale (U Vermont)
 # GitHub Wiki for (most tutorials):
 [Github Wiki for Bootcamp](https://github.com/barrettlab/2021-Genomics-bootcamp/wiki)
 
+[Google Drive Link for CREU student activities, usually 4-5pm, 3-5pm Fridays](https://drive.google.com/file/d/10Zd2Ch1v3NAIkANovwn3CF_vwsUfPAXD/view?usp=sharing)
 
+### You may need to request access for the link above! 
  
 # Week prior to workshop
 
@@ -117,6 +119,59 @@ https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/I.-Getting-Started-wit
 ### Campbell et al., 2018. Would an RRS by any other name sound as RAD? Methods in Ecology and Evolution. 
 
 ### https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.13038
+
+## Unix "Homework problem:
+
+
+```bash
+Tuesday June 1, 2021 -- UNIX "homework" assignment
+
+Take the following rbcL sequence, and modify the following aspects:
+
+1. This file is 'interleaved,' which can cause issues in some applications
+   Your first task is to make it a non-interleaved file, such that the sequence is all in a single line:
+   
+   >Fasta_header
+   ATGAGTTGTAGGGAGGG...yadayadayada...TAA
+
+2. The Fasta header is ugly and not very useful, as downloaded from GenBank.
+   Using you newly aquired UNIX expertise, modify the fasta file to look like:
+   
+   >EU391358_Corallorhiza_trifida_Barrett_0161c
+   ATGAGTTGTAGGGAGGG...yadayadayada...TAA
+
+3. BONUS: combine your two commands into a single command (a "one-liner")
+   Super extra BONUS: Write a shell script that does this for a multi-fasta file (i.e. a file with multiple species or accessions)
+
+
+>EU391358.1 Corallorhiza trifida voucher Barrett 0161c atpB-rbcL intergenic spacer, partial sequence; ribulose-1,5-bisphosphate carboxylase/oxygenase large subunit (rbcL) gene, complete cds; and rbcL-accD intergenic spacer, partial sequence; chloroplast
+ATGAGTTGTAGGGAGGGACTTATGTCACCACAAACAGAAACTAAAGCGAGCGTTGGATTTAAAGCTGGTG
+TTAAAGATTACAAATTGACTTATTATACTCCTGACTACGAAACCAAAGATACTGATATCTTGGCAGCATT
+CCGAGTAACTCCTCAACCGGGAGTTCCGCCTGAAGAAGCGGGGGCTGCGGTAGCTGCCGAATCTTCTACT
+GGTACATGGACAACTGTGTGGACTGATGGACTTACCAGTCTTGATCGTTACAAAGGACGATGCTACCACA
+TTGAGGTCGTTGTTGGGGAGGAAAATCAATATATTGCTTATGTAGCTTATCCTTTAGACCTTTTTGAAGA
+AGGTTCTGTTACTAACATGTTTACTTCCATTGTGGGTAATGTCTTTGGTTTCAAAGCCCTGCGAGCTCTA
+CGTCTGGAAGATCTGCGAATTCCCACTTCTTATTCCAAAACTTTCCAGGGTCCACCTCATGGCATCCAAG
+TTGAAAGAGATAAATTAAACAAGTATGGTCGTCCCCTATTGGGATGTACTATTAAACCAAAATTGGGATT
+ATCCGCAAAAAACTACGGCAGAGCGGTTTATGAATGTCTACGGGGTGGACTTGATTTTACTAAAGATGAT
+GAAAACGTAAATTCACAACCATTTATGCGTTGGAGAGATCGTTTCTTATTTTGTGCCGAAGCAATTTATA
+AAGCGCAAGCCGAAACGGGTGAAATTAAAGGACATTACTTGAATGCAACTGCGGGTACGTGTGAAGAAAT
+GATGAAAAGAGCAGTATTTGCCAGAGAATTGGGAGTTCCTATCGTAATGCATGACTACTTAACTGGGGGG
+TTCACCGCAAATACTAGCTTGTCTCATTATTGCCGCGACAATGGTCTACTTCTTCACATCCATCGCGCAA
+TGCATGCAGTTATTGATAGACAGAAAAATCATGGTATGCATTTTCGTGTACTAGCTAAAGCATTACGTAT
+GTCTGGTGGAGATCATATTCATGCTGGTACAGTAGTGGGTAAACTGGAGGGGGAGCGTGAGATGACTTTG
+GGTTTTGTTGATTTATTACGTGATGATTTTATTGAAAAAGATCGAAGTCGTGGTATTTTTTTCACTCAAG
+ACTGGGTCTCTATGCCAGGTGTTCTGCCCGTGGCTTCAGGGGGTATTCATGTTTGGCATATGCCTGCCCT
+AACTGAAATCTTTGGGGATGATTCCGTACTACAGTTCGGTGGAGGAACTCTAGGACACCCTTGGGGAAAT
+GCACCCGGCGCAGTAGCTAATCGGGTGGCTTTAGAAGCATGTGTACAAGCTCGTAATGAGGGACGTGACC
+TTGCTCGTGAAGGTAATGATATTATTCGTGAAGCTACCAAATGGAGCCCTGAGCTAGCCGCTGCTTGTGA
+AGTATGGAAAGAGATCACATTCGATTTCGACCCAGTGGATAAGCTAGATAAAGAGACAAAATAA
+
+4. Super duper extra bonus: Can you come up with a simple command to use the 'grep' function to quickly count how many sequences are in a fasta file? 
+### Hint, focus on the caret '>' in the fasta header
+```
+
+
 
 
 
