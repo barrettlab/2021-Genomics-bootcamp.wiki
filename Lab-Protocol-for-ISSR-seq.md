@@ -163,9 +163,35 @@ Additional note: All reactions in protocol have been calculated to be **40% the 
 ## Prior to starting the protocol:
 4a. **Perform bead cleanups** on pooled PCR products, such that amplicons below ~100 bp are excluded. Quantify with a Qubit.
 
-4b. **Dilute** sample pools to **5 ng/ul**.
+* Equilibrate AMPure XP beads to room temperature -- ~ 20 minutes.
 
-4c. Prepare a **fresh 80% ethanol solution** in a 50 ml tube. The Adapter Ligation clean-up will require 400uL ethanol/sample, and the Library Amplification clean-up requires 200uL ethanol/sample.
+* Vortex beads and add a *1:1 bead: sample ratio (1.0X)* to each amplicon pool – pipette mix 5-10x. So for 10 ul of amplicon, add 10 ul beads, for 30 ul amplicon, add 30 ul beads.
+
+* Incubate at room temperature for 5-10 minutes.
+
+* Pellet beads using the magnetic plate, and discard supernatant.
+
+* Remove from magnetic plate.
+
+* Wash beads with *200 ul of fresh 80% ethanol*.
+
+* Remove supernatant and *repeat for a second wash* with 80% ethanol.
+
+* Place on magnetic plate and allow beads to air-dry -- ~ 5-10 minutes.
+
+* Resuspend beads in 22 ul of TE buffer.  Add TE and let sit for 2 minutes to soften pellets. Pipet-mix 5-10x.
+
+* Place on magnetic plate and transfer as much of the supernatant to tube for storage.
+
+* Samples can now be stored at -20C
+
+
+4b. **Qubit** the cleaned sample pools using the HS dsDNA assay and **Dilute** sample pools to **5 ng/ul**.
+
+
+# Library preps of ISSR amplicons
+
+4c. Prepare a **fresh 80% ethanol solution** in a 50 ml tube; if you have a lot left over from recent ISSR amplicon cleanups, use that. The Adapter Ligation clean-up will require 400uL ethanol/sample (2x washes @ 200 ul/sample), and the Library Amplification clean-up requires 200uL ethanol/sample.
 
 4d. Prepare a solution of **10 mM Tris-HCL @ pH 8.0**.
 
