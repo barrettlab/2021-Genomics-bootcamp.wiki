@@ -310,7 +310,7 @@ Step | Temperature | Time | Cycles
 ---- | ----------- | ---- | ------
 1 | 98°C | 2 min | 1
 2 | 98°C | 20 sec 
-3 | 60°C | 30 sec | varies, but usually XX cycles
+3 | 60°C | 30 sec | varies, but usually **12** cycles
 4 | 72°C | 30 sec | 
 5 | 72°C | 1 min | 1
 6 | 4°C | Hold	 | 
