@@ -178,3 +178,39 @@ NOVOPlasty4.3.1.pl -c config.txt
 
 
 # 3. Bait, map, and de novo assemble whole plastid genome sequences with [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)<br>
+
+
+# Running [GetOrganelle](https://github.com/Kinggerm/GetOrganelle)
+
+## General command format
+```bash
+get_organelle_from_reads.py -1 SRR5602600_1.fastq.gz -2 SRR5602600_2.fastq.gz -o SRR5602600-plastome -R 15 -F embplant_pt
+```
+
+## A run with:
+
+```bash
+-s C_mac_mac_reference_F2095.fasta								# seed file of a plastome in fasta format, from GenBank
+-1 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R1_001.fastq.gz			# read 1
+-2 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R2_001.fastq.gz			# read 2
+-o get_organelle_output/C_mac_mac_0161e_Ouray_CO_t16_seeded					# specify a new output directory
+-t 20											        # run on 20 cores, will speed up read mapping and (maybe) spades assembly with multiple kmer lengths
+-R 25	                                                                                        # the number of extension iterations
+-k 21,31,45,65,85										# different kmer sizes for assemblies with spades
+-F embplant_pt							                                # use the embryophyte plastome database
+```
+
+## FULL COMMAND
+
+* Also uses 'nohup' and '&' to make it run in the background
+
+```bash
+nohup get_organelle_from_reads.py -1 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R1_001.fastq.gz -2 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R2_001.fastq.gz -o get_organelle_output/C_mac_mac_0161e_Ouray_CO_t16_seeded -s C_mac_mac_reference_F2095.fasta -t 20 -R 25 -k 21,31,45,65,85 -F embplant_pt &
+```
+
+
+### For a quick & dirty run (not recommended, only for exploratory purposes)
+
+```bash
+get_organelle_from_reads.py -1 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R1_001.fastq.gz -2 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R2_001.fastq.gz -o get_organelle_output/C_mac_mac_0161e_Ouray_CO_t16_seeded -k 21, 55, 85, -F embplant_pt
+```
