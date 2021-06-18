@@ -1,6 +1,9 @@
 # ISSR-seq Data processing pipeline COMMANDS
 
+# [Link to the official ISSR-seq GitHub wiki and Repository](https://github.com/btsinn/ISSRseq/wiki)
+
 ## Before you start:
+
 
 ```bash
 
