@@ -30,7 +30,7 @@ cp /data/2021_bootcamp/samples.txt .
 
 ### 1. Now, from your data directory, run the 'Assemble_Reference' script
 
-### This script trims your reads with bbduk and assembles a pseudo-reference wit SPADes
+### This script trims your reads with bbduk and assembles a pseudo-reference with SPADes
 
 ### For larger jobs, use nohup before commands and '&' after to run in background
 
