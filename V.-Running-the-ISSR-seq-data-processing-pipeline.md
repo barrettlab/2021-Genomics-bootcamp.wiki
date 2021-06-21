@@ -12,7 +12,7 @@
 cd /data/2021_bootcamp/cbarrett_practice/
 
 
-# make a reads directory, copy reads there, and make rad/write/executable
+# make a reads directory, copy reads there, and make read/write/executable
 
 mkdir reads
 cp /data/2021_bootcamp/reads_practice/* reads # if access denied, try 'sudo' before copying
