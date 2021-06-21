@@ -43,6 +43,10 @@ nohup ISSRseq_AssembleReference.sh  -O craig_practice_issrseq -I /data/2021_boot
 
 ### 2. Create BAM files by mapping to reference with bbmap
 
+* The previous script will automatically create a directory with the output name you supplied and a timestamp.
+
+* Use this for the remaining commands.
+
 ```bash
 ISSRseq_CreateBAMs.sh -T 4 -O craig_practice_issrseq_2021_06_17_18_28
 ```
