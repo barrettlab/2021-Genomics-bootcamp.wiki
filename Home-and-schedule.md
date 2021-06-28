@@ -29,11 +29,11 @@ Trezalka Budinsky (Pitt)
 
 ## Regional PIs plus their CREU students:
 
-Pamela Puppo (Marshall University) & Rebecca Foy (Marshall U)
+[Pamela Puppo](http://www.pamelapuppo.net/) (Marshall University) & Rebecca Foy (Marshall U)
 
-Melanie Link-Perez (Eastern Kentucky University, no student this summer)
+[Melanie Link-Perez](http://link-perezlab.weebly.com/) (Eastern Kentucky University, no student this summer)
 
-Michael Sundue (University of Vermont) & River Pasquale (U Vermont) 
+[Michael Sundue](https://www.uvm.edu/cals/plantbiology/profiles/michael-sundue) (University of Vermont) & River Pasquale (U Vermont) 
 
 
 
