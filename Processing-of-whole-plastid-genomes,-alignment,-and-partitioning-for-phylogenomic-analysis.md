@@ -10,7 +10,7 @@
 
 6. Open the .csv document, select all, and make a new column in the first column, and between the sequence name/taxon name and again between the taxon name and sequence.
 
-7. Firs the first column, insert a ‘>’ and drag all the way down. Between the sequence/taxon names, insert something like ‘@’ and between the taxon name/sequence insert ‘#’. You’ll use these to search and replace later.
+7. For the first column, insert a ‘>’ and drag all the way down. Between the sequence/taxon names, insert something like ‘@’ and between the taxon name/sequence insert ‘#’. You’ll use these to search and replace later.
 
 Each sequence should be on a single line. It should look like:
 
@@ -20,7 +20,7 @@ Each sequence should be on a single line. It should look like:
 
 8. Copy and paste everything into a text file and replace the tab characters (\t) with nothing.
 
-9. Check to make sure Geneious didn’t truncate the longer sequences (if it did, you’ll see ‘…’ at the end of your sequences. Not sure why it does that, but sometimes it cuts everything off at the end after a certain length. You’ll need to fix that if it happens so you have the full sequences).
+9. **Check to make sure Geneious didn’t truncate the longer sequences** (if it did, you’ll see ‘…’ at the end of your sequences. Not sure why it does that, but sometimes it cuts everything off at the end after a certain length. You’ll need to fix that if it happens so you have the full sequences).
 
 10. Set up a spreadsheet of commands, to run sequentially. You can drag the gene names down, as these will be the only thing that changes, along with your output filenames. Basically, you are going to use grep in UNIX to capture each CDS from all taxa and create a new single locus file for each CDS.
 
@@ -74,19 +74,21 @@ Now, open one of the modified fastas, and you should see:
 ATGCCGACAGCAGGACATTTGGTCGCATTTACT etc.
 ```
 
-14. Alignment with MACSE: Again, set this up in a spreadsheet. We will use MACSE which is a codon-aware aligner.
+14. Alignment with [MACSE](https://bioweb.supagro.inra.fr/macse/): Again, set this up in a spreadsheet. We will use MACSE which is a codon-aware aligner.
 
+```bash
 macse_v1.2.jar -prog alignSequences -seq  accD_edited.fasta -gc_def 11 ;
 macse_v1.2.jar -prog alignSequences -seq  atpA_edited.fasta -gc_def 11 ;
 macse_v1.2.jar -prog alignSequences -seq  atpB_edited.fasta -gc_def 11 ;
 macse_v1.2.jar -prog alignSequences -seq  atpE_edited.fasta -gc_def 11 ;
 etc.
+```
 
 This will take a while. 
 
 My suggestion is to run these commands 20 at a time, and then wait until all alignments finish. Then, run the next 20, etc. ycf1 and ycf2 will take the longest, because they are the longest CDS.
 
-15. Use TriFusion (https://odiogosilva.github.io/TriFusion/) or SequenceMatrix (https://github.com/gaurav/taxondna/releases/tag/v1.9) to concatenate the alignments. (Windows/Mac/Linux). You want to have a concatenated NEXUS file with a PARTITIONS block at the end.
+15. Use [TriFusion](https://odiogosilva.github.io/TriFusion/) or [SequenceMatrix](https://github.com/gaurav/taxondna/releases/tag/v1.9) to concatenate the alignments. (Available for Windows/Mac/Linux). You want to have a concatenated NEXUS file with a PARTITIONS or SETS block at the end.
 
 ```bash
 begin sets;
