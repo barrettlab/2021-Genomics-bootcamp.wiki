@@ -1,8 +1,8 @@
 1. Annotate each complete plastome with [GEseq] (https://chlorobox.mpimp-golm.mpg.de/geseq.html). Use the closest available GenBank sequence as the reference for annotation. Be sure to annotate the IR. Choose linear, so you can make a single figure of all the annotations together.
 
-2. Download the GenBank files from GEseq, and import them into Geneious.
+2. Download the GenBank files from GEseq, and import them into [Geneious](https://www.geneious.com/).
 
-3. Download all available plastomes from Asteraceae plus some non-Asteraceae outgroups. Import them into Geneious.
+3. Download all available plastomes from e.g. Asteraceae plus some e.g. non-Asteraceae outgroups from [NCBI GenBank](https://www.ncbi.nlm.nih.gov/genbank/). Import them into Geneious.
 
 4. Select all the plastomes (GenBank files, plus your new annotations). NOTE: you need to remove one copy of the IR here, because those sequences in the IR will be duplicated! You can do this manually: if the IR is annotated, then just select and delete in Geneious. If not, then select all sequences after the start of the full ycf1 CDS and delete. 
 
