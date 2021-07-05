@@ -4,9 +4,11 @@
 
 3. Download all available plastomes from e.g. Asteraceae plus some e.g. non-Asteraceae outgroups from [NCBI GenBank](https://www.ncbi.nlm.nih.gov/genbank/). Import them into Geneious.
 
-4. Select all the plastomes (GenBank files, plus your new annotations). NOTE: you need to remove one copy of the IR here, because those sequences in the IR will be duplicated! You can do this manually: if the IR is annotated, then just select and delete in Geneious. If not, then select all sequences after the start of the full ycf1 CDS and delete. 
+4. Select all the plastomes (GenBank files, plus your new annotations). 
 
-5. Now, click the annotation tab, and for Type, choose CDS (coding sequences). For Columns, choose: Sequence name, Name, and Sequence. Export this as a .csv document.
+NOTE: you need to remove one copy of the Inverted Repeat (IR) here, because those sequences in the IR will be duplicated! You can do this manually: if the IR is annotated, then just select and delete in Geneious. If not, then select all sequences after the start of the full ycf1 CDS and delete. 
+
+5. Now, click the annotation tab, and for Type, choose CDS (coding sequences). For Columns, choose: Sequence name, Name, and Sequence. Export this as a .csv file.
 
 6. Open the .csv document, select all, and make a new column in the first column, and between the sequence name/taxon name and again between the taxon name and sequence.
 
@@ -86,7 +88,7 @@ etc.
 
 This will take a while. 
 
-My suggestion is to run these commands 20 at a time, and then wait until all alignments finish. Then, run the next 20, etc. ycf1 and ycf2 will take the longest, because they are the longest CDS.
+**My suggestion is to run these commands 20 at a time** (i.e. using 20 cores on the server), and then wait until all alignments finish. Then, run the next 20, etc. ycf1 and ycf2 will take the longest, because they are the longest CDS.
 
 15. Use [TriFusion](https://odiogosilva.github.io/TriFusion/) or [SequenceMatrix](https://github.com/gaurav/taxondna/releases/tag/v1.9) to concatenate the alignments. (Available for Windows/Mac/Linux). You want to have a concatenated NEXUS file with a PARTITIONS or SETS block at the end.
 
