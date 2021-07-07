@@ -6,13 +6,15 @@
 
 4. Select all the plastomes (GenBank files, plus your new annotations). 
 
-NOTE: you need to remove one copy of the Inverted Repeat (IR) here, because those sequences in the IR will be duplicated! You can do this manually: if the IR is annotated, then just select and delete in Geneious. If not, then select all sequences after the start of the full ycf1 CDS and delete. 
+NOTE: you need to remove one copy of the Inverted Repeat (IR) here, because those sequences in the IR will be duplicated! You can do this manually: if the IR is annotated, then just select and delete in Geneious. If not, then select all sequences after the start of the full ycf1 CDS and delete.
 
-5. Now, click the annotation tab, and for Type, choose CDS (coding sequences). For Columns, choose: Sequence name, Name, and Sequence. Export this as a .csv file.
+You here you can also select all, and under Edit > Batch Rename you can modify the names for each accession. Replace the name of the sequence with 'Organism' and 'Accession'. You will notice a bunch of duplicate accessions with numbers starting with 'NC_XXXXXXX'. You will need to remove these if they duplicate those that already have GenBank accession #s.
 
-6. Open the .csv document, select all, and make a new column in the first column, and between the sequence name/taxon name and again between the taxon name and sequence.
+5. Now, click the annotation tab, and for Type, choose CDS (coding sequences). For Columns, choose: Sequence name, Name, and Sequence. Select all, and then press 'extract.' Be sure to uncheck the box asking to modify the names with extraction. Export this as a .csv file.
 
-7. For the first column, insert a ‘>’ and drag all the way down. Between the sequence/taxon names, insert something like ‘@’ and between the taxon name/sequence insert ‘#’. You’ll use these to search and replace later.
+6. Open the .csv document, and make a new column in the first column, make one between the sequence name/taxon name and again between the taxon name and sequence.
+
+7. For the first column, insert a ‘>’ and drag all the way down (or use ctrl+D). Between the sequence/taxon names, insert something like ‘@’ and between the taxon name/sequence insert ‘#’. You’ll use these to search and replace later.
 
 Each sequence should be on a single line. It should look like:
 
