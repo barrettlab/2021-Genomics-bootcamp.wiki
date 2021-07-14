@@ -17,7 +17,7 @@ You should now have an assembled, complete plastome as a FASTA file that you gen
 1. You can open this file in a text editor, or using ‘nano’ in the UNIX terminal. Edit the FASTA header any way you wish, but I would suggest something informative like:
 
 ```bash
->Sorhum_halapense_McKain_1234_Alabama
+>Sorhum_halepense_McKain_1234_Alabama
 ATGGCGCGTACACCGGT...
 ```
 
