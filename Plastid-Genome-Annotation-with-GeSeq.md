@@ -2,9 +2,9 @@
 
 ## I have  a complete, circular plastid genome. WooHooo!  Now what do I do?
 
-In order to publish one or more genomes, you will need to conduct **genome annotation**.
+## In order to publish one or more genomes, you will need to conduct **genome annotation**.
 
-Good annotations are important for many reasons:
+## **Good annotations** are important for many reasons:
 
 * They allow you to conduct many **downstream analyses**, e.g. phylogenomics based on coding regions, molecular evolutionary analyses, population genomics…
 
@@ -12,7 +12,7 @@ Good annotations are important for many reasons:
 
 * You will be **required** by pretty much every journal to which you submit a manuscript to make your annotated genomes publicly available (NCBI GenBank, etc.)
 
-You should now have an assembled, complete plastome as a FASTA file that you generated using FastPlast for Sorghum.
+## You should now have an assembled, complete plastome as a FASTA file that you generated using FastPlast for Sorghum.
 
 1. You can open this file in a text editor, or using ‘nano’ in the UNIX terminal. Edit the FASTA header any way you wish, but I would suggest something informative like:
 
@@ -79,7 +79,7 @@ etc…
 * etc. (basically, any information you can include to make the annotation as useful as possible)
 
 
-13. Other considerations 
+13. **Other considerations**
 
 A. **Submitting to GenBank** (a whole other lecture/workshop in itself). Unfortunately, GenBank does not accept its own format (GenBank Flat Files). I never understood that. Instead, you need to convert the .gb file to another format, .sqn. Luckily, there is a link on the left to a script that converts to this format (GB2equin). 
 
