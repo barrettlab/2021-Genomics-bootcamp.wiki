@@ -33,7 +33,7 @@ ATGGCGCGTACACCGGT...
 
 5. Now, it is time to choose a bunch of **options**. If you chose ‘circular,’ check the box that says ‘Annotate plastid Inverted Repeat (IR),’ and also the box that says ‘Annotate plastid trans-spliced rps12.’ 
 
-This is the only gene in (most) plastomes that is **trans-spliced**, meaning the 5’ and 3’ exons are not adjacent. (To make matters worse, 2 of the 3 exons of rps12 are in the IR, which is a pain to annotate, but GeSeq will do it for you).
+* This is the only gene in (most) plastomes that is **trans-spliced**, meaning the 5’ and 3’ exons are not adjacent. (To make matters worse, 2 of the 3 exons of rps12 are in the IR, which is a pain to annotate, but GeSeq will do it for you).
 
 6. Under Annotation Support, click ‘Support annotation by Chloë’ and under Annotation Revision click ‘Keep best annotation only.’ We are only going to use **Chloë** here for simplicity, but you can choose multiple 3rd party annotators if you are interested, to see if there are any differences in the annotations they create. Leave the other boxes below unchecked.
 
@@ -85,8 +85,8 @@ A. **Submitting to GenBank** (a whole other lecture/workshop in itself). Unfortu
 
 B. **Weird, non-conformist plastomes**. If you are working with a green photosynthetic plant species, chances are you will be fine following everything we have done here. However some of us (i.e. my lab members and I) work with **leafless, parasitic orchids**, which show all kinds of extreme modification of the plastome. These include **genomic deletions**, **inversions**, **expansions/contractions of the IR**, and divergent **pseudogenes**. These kinds of plastomes require a lot of extra work, to verify functional CDS vs. pseudogenes. 
 
-In this case, GeSeq might be a good starting point, but you will need to do some additional annotation yourself (Geneious is good for this, and can export .gb files). GeSeq will not annotate pseudogenes, so you will just see a blank spot in the output.
+* In this case, GeSeq might be a good starting point, but you will need to do some additional annotation yourself (Geneious is good for this, and can export .gb files). GeSeq will not annotate pseudogenes, so you will just see a blank spot in the output.
 
-If you are lucky enough to have a close reference genome, you can use this as an annotation database instead of the NCBI RefSeq database used by e.g. BLAT and Chloe in GeSeq.
+* If you are lucky enough to have a close reference genome, you can use this as an annotation database instead of the NCBI RefSeq database used by e.g. BLAT and Chloe in GeSeq.
 
-To do this, under BLAT -- 3rd Party References, you can search for specific plastomes in GenBank, or provide your own (e.g. if you have an unpublished reference annotation or set of genes) under User References.
+* To do this, under BLAT -- 3rd Party References, you can search for specific plastomes in GenBank, or provide your own (e.g. if you have an unpublished reference annotation or set of genes) under User References.
