@@ -27,9 +27,9 @@ ATGGCGCGTACACCGGT...
 
 4. First, **upload your FASTA plastome file** in the top left, and choose either ‘circular’ or ‘linear,’ which will specify how you draw your plastome figure. 
 
-**Circular** is good for single plastomes, and this allows you to automatically detect the inverted repeat regions (although you should already know this from FastPlast output). 
+* **Circular** is good for single plastomes, and this allows you to automatically detect the inverted repeat regions (although you should already know this from FastPlast output). 
 
-**Linear** is good for annotating multiple plastomes, especially if you want to make a nice figure later comparing plastid genome structure among several species/accessions. The downside is that for some reason GeSeq won’t allow OGDraw to show the IR in linear mode.
+* **Linear** is good for annotating multiple plastomes, especially if you want to make a nice figure later comparing plastid genome structure among several species/accessions. The downside is that for some reason GeSeq won’t allow OGDraw to show the IR in linear mode.
 
 5. Now, it is time to choose a bunch of **options**. If you chose ‘circular,’ check the box that says ‘Annotate plastid Inverted Repeat (IR),’ and also the box that says ‘Annotate plastid trans-spliced rps12.’ 
 
