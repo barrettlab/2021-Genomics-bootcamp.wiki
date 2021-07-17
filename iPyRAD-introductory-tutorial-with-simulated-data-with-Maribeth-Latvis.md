@@ -11,6 +11,14 @@ Copyright 2019, Deren Eaton & Isaac Overcast Revision 1f88f521.
 
 ```bash
 PATH=$PATH:/home/drmckain/miniconda3/bin
+
+# This tells unix where to find all of your software
+# To check what is in your PATH, type:
+
+echo $PATH
+
+# output:
+/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/home/drmckain/miniconda3/bin
 ```
 
 2. We also need to **download some example simulated data**:
