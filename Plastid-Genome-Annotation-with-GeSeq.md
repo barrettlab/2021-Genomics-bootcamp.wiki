@@ -35,7 +35,7 @@ ATGGCGCGTACACCGGT...
 
 * This is the only gene in (most) plastomes that is **trans-spliced**, meaning the 5’ and 3’ exons are not adjacent. (To make matters worse, 2 of the 3 exons of rps12 are in the IR, which is a pain to annotate, but GeSeq will do it for you).
 
-6. Under Annotation Support, click ‘Support annotation by Chloë’ and under Annotation Revision click ‘Keep best annotation only.’ We are only going to use **Chloë** here for simplicity, but you can choose multiple 3rd party annotators if you are interested, to see if there are any differences in the annotations they create. Leave the other boxes below unchecked.
+6. Under Annotation Support, click ‘Support annotation by Chloë’ and under Annotation Revision click ‘Keep best annotation only.’ We are only going to use **[Chloë](https://chloe.plantenergy.edu.au/annotate.html)** here for simplicity, but you can choose multiple 3rd party annotators if you are interested, to see if there are any differences in the annotations they create. Leave the other boxes below unchecked.
 
 7. Now, under ‘BLAT Reference Sequences’ leave everything unchecked, but make sure in the box below (3rd Party Stand-Alone Annotators) that ‘Chloe’ is checked, as well as the three boxes for ‘CDS’ (i.e. protein-coding sequences), ‘tRNA’ (transfer RNA genes), and ‘rRNA’ (ribosomal RNA genes).
 
@@ -83,7 +83,9 @@ etc…
 
 A. **Submitting to GenBank** (a whole other lecture/workshop in itself). Unfortunately, GenBank does not accept its own format (GenBank Flat Files). I never understood that. Instead, you need to convert the .gb file to another format, .sqn. Luckily, there is a link on the left to a script that converts to this format (GB2equin). 
 
-B. **Weird, non-conformist plastomes**. If you are working with a green photosynthetic plant species, chances are you will be fine following everything we have done here. However some of us (i.e. my lab members and I) work with **leafless, parasitic orchids**, which show all kinds of extreme modification of the plastome. These include **genomic deletions**, **inversions**, **expansions/contractions of the IR**, and divergent **pseudogenes**. These kinds of plastomes require a lot of extra work, to verify functional CDS vs. pseudogenes. 
+B. Getting a **publication-quality plastome diagram** with **[OGDRAW](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html)**. You can upload your resulting **GenBank Flat File(.gb, .gbk, etc.)** to OGDRAW and export a **vector file**, to be edited with e.g. Adobe Illustrator (.pdf, .svg, .ps).
+
+C. **Weird, non-conformist plastomes**. If you are working with a green photosynthetic plant species, chances are you will be fine following everything we have done here. However some of us (i.e. my lab members and I) work with **leafless, parasitic orchids**, which show all kinds of extreme modification of the plastome. These include **genomic deletions**, **inversions**, **expansions/contractions of the IR**, and divergent **pseudogenes**. These kinds of plastomes require a lot of extra work, to verify functional CDS vs. pseudogenes. 
 
 * In this case, GeSeq might be a good starting point, but you will need to do some additional annotation yourself (Geneious is good for this, and can export .gb files). GeSeq will not annotate pseudogenes, so you will just see a blank spot in the output.
 
