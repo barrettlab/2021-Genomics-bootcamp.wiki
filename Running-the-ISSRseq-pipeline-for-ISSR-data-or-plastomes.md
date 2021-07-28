@@ -1,0 +1,129 @@
+- your data for this project are in (for example) /data/zbender
+
+- your raw reads are in /data/zbender/reads
+
+- After running the first steps in the pipeline:
+
+- the trimmed data (bbduk) will be in   /data/zbender/Test_JS_plast_2021_07_20_16_52/trimmed_reads/
+
+- the mappings (.bam files) will be in  /data/zbender/Test_JS_plast_2021_07_20_16_52/bams/
+
+## 1. Make a samples file
+
+```bash
+ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples3.txt
+```
+
+## 2. Unzip the reads (fastq.gz) files with 'pigz'  
+
+```bash
+pigz -d *.fastq.gz
+
+# to re-zip after, just remove the '-d' from the command
+```
+
+## 3. Rename the files to get rid of "_001" before the .fastq
+
+```bash
+for f in *.fastq; do 
+  mv "$f" "${f/_001/}"
+done
+```
+
+## 4a. Plastomes: Assemble to the reference plastome: this is from the ISSR-seq pipeline
+
+- trim reads/adapters with bbduk
+
+- You need to include ALL of the options below the command, in the commandline:
+
+- These are: -O -I -S -R -T -M -H -P -X
+
+```bash
+ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples3.txt -R Microstegium_vimineum_plastome_noIR.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
+
+#  -O [desired prefix of output directory]
+#  
+#  -I [path to directory containing sequences]
+#  
+#  -S [path to the samples file]
+#  
+#  -R [path to reference assembly]
+#  
+#  -T [number of parallel processing threads -- I recommend not exceeding number of virtualized cores]
+#  
+#  -M [minimum post-trim read length]
+#  
+#  -H [number of bases to hard trim from the end of reads]
+#  
+#  -P [fasta file of ISSR motifs used]
+#  
+#  -X [bbduk trimming kmer, equal to or longer than shortest primer used]
+```
+
+
+## 5. Map reads to reference with bbmap
+
+- You need: -O and -T 
+
+```bash
+nohup ISSRseq_CreateBAMs.sh -O Test_JS_plast_2021_07_20_16_52 -T 24 &
+
+
+#   -O [desired prefix of output directory]
+
+#   -T [number of parallel processing threads -- I recommend not exceeding number of virtualized cores]
+
+```
+
+## 6. Call SNPs with GATK
+
+```bash
+
+# Need to include the three options: -T -P and -O
+
+# For plastomes or mitogenomes (haploid):
+
+nohup ISSRseq_AnalyzeBAMs.sh -T 24 -P 1 -O Test_JS_plast_2021_07_20_16_52 &
+
+# For diploids:
+
+nohup ISSRseq_AnalyzeBAMs.sh -T 24 -P 2 -O Test_JS_plast_2021_07_20_16_52 &
+
+# For tetraploids:
+
+nohup ISSRseq_AnalyzeBAMs.sh -T 24 -P 4 -O Test_JS_plast_2021_07_20_16_52 &
+
+```
+
+## 7. Create SNP matrices with vcf2phylip
+
+```bash
+
+# Need three options: -T -S and -O
+# '-S' is the important thing here, i.e. the minimum # individuals in which a SNP is present!
+# It is help ful to try multiple values of S from 1-N samples, to assess the level of missing data
+
+ISSRseq_CreateMatrices.sh -T 10 -S 8 -O Test_JS_plast_2021_07_20_16_52
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
