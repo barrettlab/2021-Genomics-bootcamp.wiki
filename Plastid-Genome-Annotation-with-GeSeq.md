@@ -68,6 +68,8 @@ etc…
 
 11. Click ‘OGDraw’ to see a nice, pretty diagram of your plastome. 
 
+[[https://github.com/barrettlab/2021-Genomics-bootcamp/blob/main/Sorghum_trial1_Sorghum_halepense-L0011-1_OGDRAW.jpg]]
+
 12. Click on ‘multi-GenBank’ and have a look at the format. You can download or copy/paste this into a text file, and call it ‘Sorghum_XXXX.gb’ or something similar (you will see .gb, .gbk as a file extension oftentimes). This is a GenBank Flat File. You can then edit this file to include information for each of your annotations. At a minimum you should include the following:
 
 * specimen_voucher
