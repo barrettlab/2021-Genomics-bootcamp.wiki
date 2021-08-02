@@ -8,13 +8,8 @@
 
 - the mappings (.bam files) will be in  /data/zbender/Test_JS_plast_2021_07_20_16_52/bams/
 
-## 1. Make a samples file
 
-```bash
-ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples3.txt
-```
-
-## 2. Unzip the reads (fastq.gz) files with 'pigz'  
+## 1. Unzip the reads (fastq.gz) files with 'pigz'  
 
 ```bash
 pigz -d *.fastq.gz
@@ -22,12 +17,19 @@ pigz -d *.fastq.gz
 # to re-zip after, just remove the '-d' from the command
 ```
 
-## 3. Rename the files to get rid of "_001" before the .fastq
+
+## 2. Rename the files to get rid of "_001" before the .fastq
 
 ```bash
 for f in *.fastq; do 
   mv "$f" "${f/_001/}"
 done
+```
+
+## 3. Make a 'samples' text file. The pipeline will use this to loop over all samples.
+
+```bash
+ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples3.txt
 ```
 
 ## 4a. Plastomes: Assemble to the reference plastome: this is from the ISSR-seq pipeline
