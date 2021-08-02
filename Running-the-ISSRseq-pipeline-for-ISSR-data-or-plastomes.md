@@ -60,7 +60,7 @@ ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples3.txt -R Microsteg
 #  -X [bbduk trimming kmer, equal to or longer than shortest primer used]
 ```
 
-$$ 4b. Nuclear SNPs: assemble to the stiltgrass genome
+## 4b. Nuclear SNPs: assemble to the stiltgrass genome
 
 - trim reads with bbduk (adapters, quality)
 
