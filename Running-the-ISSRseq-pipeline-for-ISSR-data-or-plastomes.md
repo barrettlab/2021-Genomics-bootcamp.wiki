@@ -44,7 +44,11 @@ done
 ## 3. Make a 'samples' text file. The pipeline will use this to loop over all samples.
 
 ```bash
-ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples3.txt
+ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples.txt
+
+cat samples.txt
+#or
+less samples.txt
 ```
 
 ## 4a. Plastomes: Assemble to the reference plastome: this is from the ISSR-seq pipeline
