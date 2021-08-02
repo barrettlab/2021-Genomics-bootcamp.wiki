@@ -31,7 +31,6 @@ ls -lh
 MD-GRSF_2-10_S85_L001_R1_001.fastq.gz
 
 # to be:
-
 MD-GRSF_2-10_S85_L001_R1.fastq.gz
 
 #Use a bash 'for' loop and the mv command to rename the fastq files:
