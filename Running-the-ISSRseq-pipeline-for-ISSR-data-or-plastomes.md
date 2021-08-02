@@ -44,7 +44,7 @@ done
 ## 3. Make a 'samples' text file. The pipeline will use this to loop over all samples.
 
 ```bash
-ls *R1_001.fastq.gz | sed 's/_001.fastq.gz//g' > samples.txt
+ls *R1_001.fastq.gz | sed 's/R1_001.fastq.gz//g' > samples.txt
 
 cat samples.txt
 #or
