@@ -14,7 +14,8 @@
 ```bash
 pigz -d *.fastq.gz
 
-# to re-zip after, just remove the '-d' from the command
+# to re-zip after, just remove the '-d' from the command, and the '.gz' from the filename
+pigz *.fastq
 ```
 
 
