@@ -32,7 +32,7 @@ done
 
 ## 4a. Plastomes: Assemble to the reference plastome: this is from the ISSR-seq pipeline
 
-- trim reads/adapters with bbduk
+- trim reads with bbduk (adapters, quality)
 
 - You need to include ALL of the options below the command, in the commandline:
 
@@ -40,6 +40,38 @@ done
 
 ```bash
 ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples3.txt -R Microstegium_vimineum_plastome_noIR.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
+
+#  -O [desired prefix of output directory]
+#  
+#  -I [path to directory containing sequences]
+#  
+#  -S [path to the samples file]
+#  
+#  -R [path to reference assembly]
+#  
+#  -T [number of parallel processing threads -- I recommend not exceeding number of virtualized cores]
+#  
+#  -M [minimum post-trim read length]
+#  
+#  -H [number of bases to hard trim from the end of reads]
+#  
+#  -P [fasta file of ISSR motifs used]
+#  
+#  -X [bbduk trimming kmer, equal to or longer than shortest primer used]
+```
+
+$$ 4b. Nuclear SNPs: assemble to the stiltgrass genome
+
+- trim reads with bbduk (adapters, quality)
+
+- You can also use a 'pseudo-reference' if a genome is not available by conducting a de novo assembly of one or more of your read pools
+
+- [ISSRseq_Assemble_Reference](https://github.com/btsinn/ISSRseq/wiki/ISSRseq_ReferenceBased)
+
+- You need to include ALL of the options below the command, in the commandline:
+
+```bash
+ISSRseq_ReferenceBased.sh -O Test_JS_nuclear -I zoe_reads -S samples3.txt -R Microstegium_vimineum_nuclear_genome.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
 
 #  -O [desired prefix of output directory]
 #  
