@@ -60,7 +60,7 @@ less samples.txt
 - These are: -O -I -S -R -T -M -H -P -X
 
 ```bash
-ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples3.txt -R Microstegium_vimineum_plastome_noIR.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
+ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples.txt -R Microstegium_vimineum_plastome_noIR.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
 
 #  -O [desired prefix of output directory]
 #  
@@ -92,7 +92,7 @@ ISSRseq_ReferenceBased.sh -O Test_JS_plast -I reads -S samples3.txt -R Microsteg
 - You need to include ALL of the options below the command, in the commandline:
 
 ```bash
-ISSRseq_ReferenceBased.sh -O Test_JS_nuclear -I zoe_reads -S samples3.txt -R Microstegium_vimineum_nuclear_genome.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
+ISSRseq_ReferenceBased.sh -O Test_JS_nuclear -I zoe_reads -S samples.txt -R Microstegium_vimineum_nuclear_genome.fasta -T 24 -M 55 -H 0 -P /usr/local/src/bbmap/resources/adapters.fa -X 30 
 
 #  -O [desired prefix of output directory]
 #  
