@@ -22,9 +22,24 @@ pigz *.fastq
 ## 2. Rename the files to get rid of "_001" before the .fastq
 
 ```bash
+ls -lh
+
+-rw-rw-r-- 1 cbarrett cbarrett  475M Aug  1 16:55 MD-GRSF_2-10_S85_L001_R1_001.fastq.gz
+-rw-rw-r-- 1 cbarrett cbarrett  482M Aug  1 16:55 MD-GRSF_2-10_S85_L001_R2_001.fastq.gz
+
+# We want:
+MD-GRSF_2-10_S85_L001_R1_001.fastq.gz
+
+# to be:
+
+MD-GRSF_2-10_S85_L001_R1.fastq.gz
+
+#Use a bash 'for' loop and the mv command to rename the fastq files:
+
 for f in *.fastq; do 
   mv "$f" "${f/_001/}"
 done
+
 ```
 
 ## 3. Make a 'samples' text file. The pipeline will use this to loop over all samples.
