@@ -19,7 +19,7 @@ pigz *.fastq
 ```
 
 
-## 2. Rename the files to get rid of "_001" before the .fastq
+## 2. [OPTIONAL] Rename the files to get rid of "_001" before the .fastq
 
 ```bash
 ls -lh
@@ -44,7 +44,7 @@ done
 ## 3. Make a 'samples' text file. The pipeline will use this to loop over all samples.
 
 ```bash
-ls *R1_001.fastq.gz | sed 's/_R1_001.fastq.gz//g' > samples.txt
+ls *R1* | sed 's/.fastq//g' > samples.txt
 
 cat samples.txt
 #or
@@ -159,6 +159,51 @@ nohup ISSRseq_AnalyzeBAMs.sh -T 24 -P 4 -O Test_JS_plast_2021_07_20_16_52 &
 ISSRseq_CreateMatrices.sh -T 10 -S 8 -O Test_JS_plast_2021_07_20_16_52
 
 ```
+
+## 8. Create SNP matrices with vcf2phylip
+
+```bash
+ISSRseq_CreateMatrices.sh -T 10 -S 8 -O test_Cmac_plast_XX_XX_XX_XX
+# This will take a nanosecond
+
+# In your test_Cmac_plast_XX_XX_XX_XX directory, you will now see a 'matrices' directory
+```
+
+# 9. Remove uninformative/invariant SNPs with the R package 'phrynomics'
+
+```{r}
+R
+devtools::install_github("bbanbury/phrynomics")
+library(phrynomics) https://github.com/bbanbury/phrynomics
+
+snps <- readSNP("filtered_snps.vcf")
+snps2 <- RemoveInvariantSites(snps)
+WriteSNP(snps2, file="C_mac_plastid_snps.nex", format="nexus")
+```
+
+## Now, edit the nexus file -- change TYPE=standard to TYPE=DNA
+
+## You can also get rid of the '_L001' from the taxon names:
+
+```bash
+sed 's/_L001//g' C_mac_plastid_snps.nex > C_mac_plastid_snps_new.nexus
+```
+
+## 10. ML analysis with IQtree
+
+## Bootstrapping (ultrafast) with ascertainment bias model (+ASC) using modelfinder
+
+```bash
+iqtree  -s C_mac_plastid_snps_new.nex -bb 1000 -m MFP+ASC
+```
+
+## The two files you want are .iqtree (stats, etc.) and .contree.
+## Record the important stats (# variable sites, # p-informative sites, best-fit model and BIC score...)
+## Open/edit .contree file in FigTree or Geneious
+
+
+
+
 
 
 
