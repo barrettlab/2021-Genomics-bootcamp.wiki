@@ -169,7 +169,7 @@ ISSRseq_CreateMatrices.sh -T 10 -S 8 -O test_Cmac_plast_XX_XX_XX_XX
 # In your test_Cmac_plast_XX_XX_XX_XX directory, you will now see a 'matrices' directory
 ```
 
-# 9. Remove uninformative/invariant SNPs with the R package 'phrynomics'
+## 9. Remove uninformative/invariant SNPs with the R package 'phrynomics'
 
 ```{r}
 R
