@@ -197,9 +197,9 @@ sed 's/_L001//g' C_mac_plastid_snps.nex > C_mac_plastid_snps_new.nexus
 iqtree  -s C_mac_plastid_snps_new.nex -bb 1000 -m MFP+ASC
 ```
 
-## The two files you want are .iqtree (stats, etc.) and .contree.
-## Record the important stats (# variable sites, # p-informative sites, best-fit model and BIC score...)
-## Open/edit .contree file in FigTree or Geneious
+- The two files you want are .iqtree (stats, etc.) and .contree.
+- Record the important stats (# variable sites, # p-informative sites, best-fit model and BIC score...)
+- Open/edit .contree file in FigTree or Geneious
 
 
 
