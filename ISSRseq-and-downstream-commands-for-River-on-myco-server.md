@@ -21,7 +21,7 @@ rename 's/_L001//' *
 ls *_R1.fastq.gz > ../samples.txt
 ```
 
-## Removes the '.fastq.gz' from the ends of the names in the samples list
+## Removes the '_R1.fastq.gz' from the ends of the names in the samples list
 
 ```bash
 sed 's/._R1.fastq.gz//g' samples.txt > samples2.txt
