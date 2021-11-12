@@ -192,6 +192,26 @@ is.na( vcf@gt[,-1][ is.na(dp) ] ) <- TRUE
 vcf
 ```
 
+```bash
+## Before flagging missing data
+***** Object of Class vcfR *****
+18 samples
+4281 CHROMs
+10,083 variants
+Object size: 9 Mb
+0 percent missing data
+*****        *****         *****
+
+## After flagging missing data
+***** Object of Class vcfR *****
+18 samples
+4281 CHROMs
+10,083 variants
+Object size: 8.6 Mb
+90.92 percent missing data
+*****        *****         *****
+```
+
 
 
 
