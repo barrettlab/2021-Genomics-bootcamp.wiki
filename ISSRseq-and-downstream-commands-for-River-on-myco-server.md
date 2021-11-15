@@ -30,7 +30,7 @@ sed 's/._R1.fastq.gz//g' samples.txt > samples2.txt
 It helps to check that there is no trailing return after the last sample name! You can open in a text editor, check, delete final return, and save
 
 
-## Run step 1: read trimming and pseudoreference assebbly
+## Run step 1: read trimming and pseudoreference assembly
 
 ```bash
 nohup ISSRseq_AssembleReference.sh -O test_river_issr -I reads -S samples2.txt -R WV13_S12 -N A_nidus_plastome_NC_045119.fasta -T 30 -M 55 -H 0 -P primers.fasta -K 51 -L 150 -X 18 &
