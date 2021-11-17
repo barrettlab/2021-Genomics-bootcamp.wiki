@@ -1,3 +1,8 @@
+1. Build gene trees with [IQtree2](http://www.iqtree.org/#download)
+2. Estimate "species tree" with [ASTRAL5](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#installation)
+3. Summarize concordance and conflict with [phyparts](https://bitbucket.org/blackrim/phyparts/src/master/)
+4. make figure with ['phypartspiechatrts.py'](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts)
+
 
 ## install iqtree2
 
