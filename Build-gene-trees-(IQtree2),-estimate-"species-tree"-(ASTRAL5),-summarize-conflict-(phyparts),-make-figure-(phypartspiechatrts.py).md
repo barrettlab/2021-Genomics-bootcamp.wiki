@@ -40,5 +40,5 @@ java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-depend
 
 ## Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
 ```bash
-python3 phypartspiecharts.py species_tree output_name gene_number
+python3 phypartspiecharts.py loci_astral.tre output_name gene_number
 ```
