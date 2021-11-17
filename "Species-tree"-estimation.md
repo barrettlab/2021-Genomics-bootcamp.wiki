@@ -16,7 +16,7 @@
 ### cd /data/cbarrett/hybpiper_test
 ```
 
-## check to see if iqtree is in path and works
+## 1. Check to see if iqtree is in path and works
 ```bash
 iqtree2
 ```
@@ -31,7 +31,7 @@ This might take a while, so sit tight, or go do something else!
 nohup iqtree -S fastas --prefix loci -nt 28 -bb 1000 &
 ```
 
-## Run astral-5
+## 2. Run astral-5
 
 [ASTRAL 5 tutorial and GitHub page](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#installation)
 
@@ -40,7 +40,7 @@ java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup Cgh
 ```
 
 
-## Run phyparts
+## 3. Run phyparts
 
 [See the following tutorial link](https://github.com/mossmatters/KewHybSeqWorkshop/blob/master/Phylogenomics.md)
 [And](https://www.sunmiao.name/post/phypartspiecharts/)
@@ -56,7 +56,7 @@ java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-depend
 
 ```
 
-## Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
+## 4. Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
 
 [phypartspycharts.py script](https://github.com/mossmatters/phyloscripts/blob/master/phypartspiecharts/phypartspiecharts.py)
 
