@@ -28,17 +28,27 @@ nohup iqtree -S fastas --prefix loci -nt 28 -bb 1000 &
 
 ## Run astral-5
 
+[ASTRAL 5 tutorial and GitHub page](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#installation)
+
 ```bash
 java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup CghiesbreghtianaOUT -o loci_astral.tre 2> astral_log_loci.log
 ```
 
 
 ## Run phyparts
+
+[See the following tutorial link](https://github.com/mossmatters/KewHybSeqWorkshop/blob/master/Phylogenomics.md)
+[And](https://www.sunmiao.name/post/phypartspiecharts/)
+[PhyParts link](https://bitbucket.org/blackrim/phyparts/src/master/)
+
 ```bash
 java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d loci.treefile -m loci_astral.tre -o output_name
 ```
 
 ## Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
+
+[phypartspycharts.py script](https://github.com/mossmatters/phyloscripts/blob/master/phypartspiecharts/phypartspiecharts.py)
+
 ```bash
 python3 phypartspiecharts.py loci_astral.tre output_name gene_number
 ```
