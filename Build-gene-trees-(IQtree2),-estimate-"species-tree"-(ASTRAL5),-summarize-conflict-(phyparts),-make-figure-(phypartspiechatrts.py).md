@@ -1,0 +1,44 @@
+
+## install iqtree2
+
+```bash
+### cd /usr/local/bin
+### sudo wget https://github.com/iqtree/iqtree2/releases/download/v2.1.3/iqtree-2.1.3-Linux.tar.gz
+### tar -xvf iqtree-2.1.3-Linux.tar.gz
+### cd /iqtree-2.1.3-Linux/bin
+### sudo chmod 777 iqtree2
+### sudo cp iqtree2 ../..
+### cd /data/cbarrett/hybpiper_test
+```
+
+## check to see if iqtree is in path and works
+```bash
+iqtree2
+```
+
+Fasta alignments stored in a directory called 'fastas'
+
+Command to run model selection separately for each locus and generate gene trees, using 28 cores and 1000 ultrafast bootstraps
+
+This might take a while, so sit tight, or go do something else!
+
+```bash
+nohup iqtree -S fastas --prefix loci -nt 28 -bb 1000 &
+```
+
+## Run astral-5
+
+```bash
+java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup CghiesbreghtianaOUT -o loci_astral.tre 2> astral_log_loci.log
+```
+
+
+## Run phyparts
+```bash
+java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d loci.treefile -m loci_astral.tre -o output_name
+```
+
+## Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
+```bash
+python3 phypartspiecharts.py species_tree output_name gene_number
+```
