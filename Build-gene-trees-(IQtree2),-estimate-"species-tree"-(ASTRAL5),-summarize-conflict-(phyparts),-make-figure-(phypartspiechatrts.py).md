@@ -43,6 +43,12 @@ java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup Cgh
 
 ```bash
 java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d loci.treefile -m loci_astral.tre -o output_name
+
+### -a = the type of analysis
+### -v = verbose
+### -m = target "species tree" from ASTRAL
+### -d = directory with gene trees; here it is just a single phylip file of all 749 trees
+
 ```
 
 ## Run 'phypartspiecharts.py' to summarize pie charts on the "species tree"
@@ -50,5 +56,9 @@ java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-depend
 [phypartspycharts.py script](https://github.com/mossmatters/phyloscripts/blob/master/phypartspiecharts/phypartspiecharts.py)
 
 ```bash
-python3 phypartspiecharts.py loci_astral.tre output_name gene_number
+python3 phypartspiecharts.py loci_astral.tre output_name 749
+
+### specify target "species tree"
+### include output name from phyparts (I just used "output name")
+### specify the number of genes, here it is 749
 ```
