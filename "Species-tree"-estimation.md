@@ -25,7 +25,7 @@ iqtree2
 
 Then, copy and cut the partition out of the resulting nexus file, and save as 'partition.txt'
 
-Save the nexus file -- removed CghiesbreghtianaOUT and 2violaceaOUT, both had > 90% missing data
+Save the nexus file -- removed CghiesbreghtianaOUT and violacea2, both had > 90% missing data
 
 ## Run command to run model selection separately for each locus and generate gene trees, using 28 cores and 1000 ultrafast bootstraps
 
