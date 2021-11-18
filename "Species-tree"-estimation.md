@@ -21,23 +21,29 @@
 iqtree2
 ```
 
-Fasta alignments stored in a directory called 'fastas'
+## Created a partitioned nexus file from all fasta alignments in [TriFusion](https://trifusion.readthedocs.io/en/latest/index.html)
 
-Command to run model selection separately for each locus and generate gene trees, using 28 cores and 1000 ultrafast bootstraps
+Then, copy and cut the partition out of the resulting nexus file, and save as 'partition.txt'
+
+Save the nexus file -- removed CghiesbreghtianaOUT and 2violaceaOUT, both had > 90% missing data
+
+## Run command to run model selection separately for each locus and generate gene trees, using 28 cores and 1000 ultrafast bootstraps
 
 This might take a while, so sit tight, or go do something else!
 
 ```bash
-nohup iqtree -S fastas --prefix loci -nt 28 -bb 1000 &
+nohup iqtree2 -s Roystonea_concat_partition.nex.nex.nex -S partition.txt --prefix genes -nt 28 -bb 1000 &
 ```
+
 
 ## 2. Run astral-5
 
 [ASTRAL 5 tutorial and GitHub page](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#installation)
 
 ```bash
-java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup CghiesbreghtianaOUT -o loci_astral.tre 2> astral_log_loci.log
+java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i genes.treefile --outgroup OpalindanOUT -o loci_astral.tre 2> astral_log_loci.log
 ```
+
 
 
 ## 3. Run phyparts
@@ -47,7 +53,7 @@ java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i loci.treefile --outgroup Cgh
 [PhyParts link](https://bitbucket.org/blackrim/phyparts/src/master/)
 
 ```bash
-java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d loci.treefile -m loci_astral.tre -o output_name
+java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d genes.treefile -m loci_astral.tre -o output_file_phyparts
 
 ### -a = the type of analysis
 ### -v = verbose
@@ -61,7 +67,8 @@ java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-depend
 [phypartspycharts.py script](https://github.com/mossmatters/phyloscripts/blob/master/phypartspiecharts/phypartspiecharts.py)
 
 ```bash
-python3 phypartspiecharts.py loci_astral.tre output_name 749
+python phypartspiecharts.py loci_astral.tre output_file_phyparts 62 --svg_name piechart_tree.svg
+
 
 ### specify target "species tree"
 ### include output name from phyparts (I just used "output name")
