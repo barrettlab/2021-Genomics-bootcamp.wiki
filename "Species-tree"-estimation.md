@@ -38,10 +38,19 @@ nohup iqtree2 -s Roystonea_concat_partition.nex.nex.nex -S partition.txt --prefi
 
 ## 2. Run astral-5
 
-[ASTRAL 5 tutorial and GitHub page](https://github.com/smirarab/ASTRAL/blob/master/astral-tutorial.md#installation)
-
 ```bash
 java -jar /usr/local/src/ASTRAL/astral.5.7.8.jar -i genes.treefile --outgroup OpalindanOUT -o loci_astral.tre 2> astral_log_loci.log
+
+## reroot tree based on an outgroup
+## Create a blank file with nano
+
+nano outgroup.list
+type 'OpalindanOUT'
+ctrl+X and save
+
+Now, run the reroot_trees python script
+
+python reroot_trees.py loci.treefile outgroup.list > rerooted.treefile  
 ```
 
 
