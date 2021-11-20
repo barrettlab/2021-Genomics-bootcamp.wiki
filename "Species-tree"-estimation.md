@@ -83,3 +83,35 @@ python phypartspiecharts.py loci_astral.tre output_file_phyparts 62 --svg_name p
 ### include output name from phyparts (I just used "output name")
 ### specify the number of genes, here it is 749
 ```
+
+## 5. Coalescent analysis with SVDquartets
+
+In Geneious, masked missing data at 10, 25, 50, and 75%, plus the original matrix
+
+Exported nexus files from Geneious
+
+### Commands for running svdquartets in paup:
+
+```bash
+## start paup
+paup4a168_ubuntu64
+
+## read in a dataset, e.g.
+execute Roystonea_contatenated_all10pct.nex
+
+## Remove 2 taxa with >90% missing data
+delete CghiesbreghtianaOUT violacea2
+
+## Define outgroup
+outgroup OpalindanOUT
+
+## Run svdquartets with 500 std bootstraps, coalescent model (default), sampling all quartets
+svdq evalQuartets=all bootstrap=standard nreps=500 nthreads=28 treefile=Roystonea_contatenated_all_10.tre;
+
+## Compute 50% majority rule consensus of trees
+contree all/strict=no majrule=yes treefile=bootMajRule_10.tre;
+
+## Now you can edit this tree in Geneious or FigTree
+```
+
+
