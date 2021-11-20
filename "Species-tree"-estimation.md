@@ -117,4 +117,13 @@ contree all/strict=no majrule=yes usetreewts=yes treefile=bootMajRule_10.tre;
 ## Now you can edit this tree in Geneious or FigTree
 ```
 
+## 5A. Concatenated trees with IQtree, same model for entire alignment
+
+```bash
+iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
+```
+
+## 5b. Concatenated trees with IQtree, with model partition
+
+
 
