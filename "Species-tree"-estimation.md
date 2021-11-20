@@ -112,7 +112,7 @@ svdq evalQuartets=all bootstrap=standard nreps=500 nthreads=28 treefile=Roystone
 execute Roystonea_contatenated_all_10.tre;
 
 ## Compute 50% majority rule consensus of trees
-contree all/strict=no majrule=yes treefile=bootMajRule_10.tre;
+contree all/strict=no majrule=yes usetreewts=yes treefile=bootMajRule_10.tre;
 
 ## Now you can edit this tree in Geneious or FigTree
 ```
