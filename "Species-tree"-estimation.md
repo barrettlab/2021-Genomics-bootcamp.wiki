@@ -108,6 +108,9 @@ outgroup OpalindanOUT
 ## Run svdquartets with 500 std bootstraps, coalescent model (default), sampling all quartets
 svdq evalQuartets=all bootstrap=standard nreps=500 nthreads=28 treefile=Roystonea_contatenated_all_10.tre;
 
+## Now, read in the trees you just calculated (may need to specify maxtrees limit, say, 10000)
+execute Roystonea_contatenated_all_10.tre;
+
 ## Compute 50% majority rule consensus of trees
 contree all/strict=no majrule=yes treefile=bootMajRule_10.tre;
 
