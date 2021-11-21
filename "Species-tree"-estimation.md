@@ -127,6 +127,7 @@ iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
 
 ```bash
 iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
+
 -m = test all possible models (single model for entire concatenated alignment
 -s = input file
 -o = outgroup
