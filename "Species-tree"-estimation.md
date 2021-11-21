@@ -76,12 +76,12 @@ java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-depend
 [phypartspycharts.py script](https://github.com/mossmatters/phyloscripts/blob/master/phypartspiecharts/phypartspiecharts.py)
 
 ```bash
-python phypartspiecharts.py loci_astral.tre output_file_phyparts 62 --svg_name piechart_tree.svg
+python phypartspiecharts.py loci_astral.tre output_file_phyparts 749 --svg_name piechart_tree.svg
 
 
 ### specify target "species tree"
-### include output name from phyparts (I just used "output name")
-### specify the number of genes, here it is 749
+### include output name from phyparts (I just used "output_file_phyparts")
+### specify the number of gene trees, here it is 749
 ```
 
 ## 5. Coalescent analysis with SVDquartets
@@ -97,7 +97,7 @@ Exported nexus files from Geneious
 paup4a168_ubuntu64
 
 ## read in a dataset, e.g.
-execute Roystonea_contatenated_all10pct.nex
+execute Roystonea_contatenated_all.nex
 
 ## Remove 2 taxa with >90% missing data
 delete CghiesbreghtianaOUT violacea2
@@ -115,6 +115,8 @@ execute Roystonea_contatenated_all_10.tre;
 contree all/strict=no majrule=yes usetreewts=yes treefile=bootMajRule_10.tre;
 
 ## Now you can edit this tree in Geneious or FigTree
+
+## Repeat for all other matrices
 ```
 
 ## 5A. Concatenated trees with IQtree, same model for entire alignment
