@@ -138,6 +138,7 @@ iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
 
 ## 7. Concordance factors: gene and site concordance
 
+```bash
 ## Use concat tree from IQtree:
 
 iqtree2 -t iqtree_all.contree -s iqtree_all.nex --gcf genes.treefile --scf 10000 --prefix concord -T 28
