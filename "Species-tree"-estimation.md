@@ -125,5 +125,31 @@ iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
 
 ## 5b. Concatenated trees with IQtree, with model partition
 
+```bash
+iqtree2 -m MFP -s iqtree_all.nex -o OpalindanOUT -nt 28 -bb 1000 -pre iqtree_all
+-m = test all possible models (single model for entire concatenated alignment
+-s = input file
+-o = outgroup
+-nt = num threads
+-bb = bootstrap reps
+-pre = prefix for output
+```
+
+## 7. Concordance factors: gene and site concordance
+
+## Use concat tree from IQtree:
+
+iqtree2 -t iqtree_all.contree -s iqtree_all.nex --gcf genes.treefile --scf 10000 --prefix concord -T 28
+
+## Use coalescent tree from ASTRAL
+
+iqtree2 -t loci_astral.tre -s iqtree_all.nex --gcf genes.treefile --scf 10000 --prefix concord_astraltree -T 28
+
+-t = target tree
+-s = input alignment
+--gcf = gene tree concordance factor (here a multi-nexus file with gene trees from astral)
+--scf = number of replicate quartets for site concordance factor calculation
+```
+
 
 
