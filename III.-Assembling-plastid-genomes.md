@@ -225,7 +225,7 @@ ATTTATAGGATTCAAATAATCAAATAAAATAAAGATAGGCGGGTAATAACCTTATTTATGACAAGTTTCAAATTGGTAAA
 ### Here is a simple for-loop using awk to rename the fasta headers for multiple files with the file names:
 
 ```bash
-for FILE in *.fa;
+for FILE in *.fasta;
 do
  awk '/^>/ {gsub(/.fa(sta)?$/,"",FILENAME);printf(">%s\n",FILENAME);next;} {print}' $FILE > changed_${FILE}
 done
