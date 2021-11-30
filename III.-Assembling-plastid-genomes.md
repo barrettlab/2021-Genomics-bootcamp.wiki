@@ -214,3 +214,26 @@ nohup get_organelle_from_reads.py -1 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ou
 ```bash
 get_organelle_from_reads.py -1 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R1_001.fastq.gz -2 C_mac_mac_0161e_Ouray_CO/C_mac_mac_0161e_Ouray_CO_S22_L001_R2_001.fastq.gz -o get_organelle_output/C_mac_mac_0161e_Ouray_CO_t16_seeded --fast -k 21, 55, 85, -F embplant_pt
 ```
+
+### GetOrganelle gives weird fasta headers, e.g.
+
+```bash
+>6736872_6685368_6749650-,6684792-,6738466_6736954_6730482_6741986_6733100_6749442_6738164_6728062_6687416_6732826_6739348_6666028_6...
+ATTTATAGGATTCAAATAATCAAATAAAATAAAGATAGGCGGGTAATAACCTTATTTATGACAAGTTTCAAATTGGTAAAGTATACCCCTAGGATAAAGAAGAAGAAGGGGCTGAGAAAACTCGCAAGAAAA...
+```
+
+### Here is a simple for-loop using awk to rename the fasta headers for multiple files with the file names:
+
+```bash
+for FILE in *.fa;
+do
+ awk '/^>/ {gsub(/.fa(sta)?$/,"",FILENAME);printf(">%s\n",FILENAME);next;} {print}' $FILE > changed_${FILE}
+done
+```
+
+### Output:
+```bash
+>CHN-Hubei-1980
+ATTTATAGGATTCAAATAATCAAATAAAATAAAGATAGGCGGGTAATAACCTTATTTA...
+```
+
