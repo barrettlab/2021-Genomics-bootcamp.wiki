@@ -237,3 +237,16 @@ done
 ATTTATAGGATTCAAATAATCAAATAAAATAAAGATAGGCGGGTAATAACCTTATTTA...
 ```
 
+### How can I reorient the plastome output of GetOrganelle? Use ECuADOR.pl script
+
+First, make a new directory called 'reorient_test_ecuador'
+
+```bash
+mkdir reorient_test_ecuador
+
+### then, move your plastomes there with mv or cp command
+
+### run the script:
+perl ECuADOR.pl -i reorient_test_ecuador -w 1000 -f fasta -out test --ext fasta --save_regions ALL --orient TRUE --noIRs 2
+```
+
