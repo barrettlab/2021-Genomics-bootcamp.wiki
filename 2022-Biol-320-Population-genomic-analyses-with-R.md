@@ -19,7 +19,7 @@ library(RColorBrewer); library(grid); library(R.devices)
 ```{r}
 filtered_vcf <- read.vcfR("imputed.vcf")
 
-### convert to genlight and genind formats so we can analyze in R
+### convert to genlight and genind formats so we can analyze in R/adegenet
 
 my_genlight <- vcfR2genlight(filtered_vcf)
 my_genind <- vcfR2genind(filtered_vcf)
@@ -33,31 +33,30 @@ pop_data <- read.table("ljstrata.txt", sep = "\t", header = FALSE)
 ### have a look at the pop data: this tells R how your samples are divided up into sites and counties/stataes
 head(pop_data)
 
-C01A-1-1-WV-Mon-Urban	urban	monogalia-wv	C01A-1-1-WV-Mon-Urban_urban_monogalia-wv
-C01A-1-2-WV-Mon-Urban	urban	monogalia-wv	C01A-1-2-WV-Mon-Urban_urban_monogalia-wv
-C01A-1-3-WV-Mon-Urban	urban	monogalia-wv	C01A-1-3-WV-Mon-Urban_urban_monogalia-wv
-C01A-1-4-WV-Mon-Urban	urban	monogalia-wv	C01A-1-4-WV-Mon-Urban_urban_monogalia-wv
-C01A-1-5-WV-Mon-Urban	urban	monogalia-wv	C01A-1-5-WV-Mon-Urban_urban_monogalia-wv
-C01A-1-6-WV-Mon-Urban	urban	monogalia-wv	C01A-1-6-WV-Mon-Urban_urban_monogalia-wv
-C01A-2-10-WV-Mon-Natural	natural	monogalia-wv	C01A-2-10-WV-Mon-Natural_natural_monogalia-wv
-C01A-2-11-WV-Mon-Natural	natural	monogalia-wv	C01A-2-11-WV-Mon-Natural_natural_monogalia-wv
-C01A-2-12-WV-Mon-Natural	natural	monogalia-wv	C01A-2-12-WV-Mon-Natural_natural_monogalia-wv
-C01A-2-7-WV-Mon-Natural	natural	monogalia-wv	C01A-2-7-WV-Mon-Natural_natural_monogalia-wv
-C01A-2-8-WV-Mon-Natural	natural	monogalia-wv	C01A-2-8-WV-Mon-Natural_natural_monogalia-wv
-C01A-2-9-WV-Mon-Natural	natural	monogalia-wv	C01A-2-9-WV-Mon-Natural_natural_monogalia-wv
-
+### C01A-1-1-WV-Mon-Urban	urban	monogalia-wv	C01A-1-1-WV-Mon-Urban_urban_monogalia-wv
+### C01A-1-2-WV-Mon-Urban	urban	monogalia-wv	C01A-1-2-WV-Mon-Urban_urban_monogalia-wv
+### C01A-1-3-WV-Mon-Urban	urban	monogalia-wv	C01A-1-3-WV-Mon-Urban_urban_monogalia-wv
+### C01A-1-4-WV-Mon-Urban	urban	monogalia-wv	C01A-1-4-WV-Mon-Urban_urban_monogalia-wv
+### C01A-1-5-WV-Mon-Urban	urban	monogalia-wv	C01A-1-5-WV-Mon-Urban_urban_monogalia-wv
+### C01A-1-6-WV-Mon-Urban	urban	monogalia-wv	C01A-1-6-WV-Mon-Urban_urban_monogalia-wv
+### C01A-2-10-WV-Mon-Natural	natural	monogalia-wv	C01A-2-10-WV-Mon-Natural_natural_monogalia-wv
+### C01A-2-11-WV-Mon-Natural	natural	monogalia-wv	C01A-2-11-WV-Mon-Natural_natural_monogalia-wv
+### C01A-2-12-WV-Mon-Natural	natural	monogalia-wv	C01A-2-12-WV-Mon-Natural_natural_monogalia-wv
+### C01A-2-7-WV-Mon-Natural	natural	monogalia-wv	C01A-2-7-WV-Mon-Natural_natural_monogalia-wv
+### C01A-2-8-WV-Mon-Natural	natural	monogalia-wv	C01A-2-8-WV-Mon-Natural_natural_monogalia-wv
+### C01A-2-9-WV-Mon-Natural	natural	monogalia-wv	C01A-2-9-WV-Mon-Natural_natural_monogalia-wv
 
 
 ### make sure they are in the same order as in your SNP data
 my_genlight@ind.names
 
-  [1] "C01A-1-1-WV-Mon-Urban_S1"                   "C01A-1-2-WV-Mon-Urban_S2"                  
-  [3] "C01A-1-3-WV-Mon-Urban_S3"                   "C01A-1-4-WV-Mon-Urban_S4"                  
-  [5] "C01A-1-5-WV-Mon-Urban_S5"                   "C01A-1-6-WV-Mon-Urban_S6"                  
-  [7] "C01A-2-10-WV-Mon-Natural_S10"               "C01A-2-11-WV-Mon-Natural_S11"              
-  [9] "C01A-2-12-WV-Mon-Natural_S12"               "C01A-2-7-WV-Mon-Natural_S7"                
- [11] "C01A-2-8-WV-Mon-Natural_S8"                 "C01A-2-9-WV-Mon-Natural_S9"                
- [13] "C01B-1-1-WV_S13"                            "C01B-1-2-WV_S14"           
+###   [1] "C01A-1-1-WV-Mon-Urban_S1"                   "C01A-1-2-WV-Mon-Urban_S2"                  
+###   [3] "C01A-1-3-WV-Mon-Urban_S3"                   "C01A-1-4-WV-Mon-Urban_S4"                  
+###   [5] "C01A-1-5-WV-Mon-Urban_S5"                   "C01A-1-6-WV-Mon-Urban_S6"                  
+###   [7] "C01A-2-10-WV-Mon-Natural_S10"               "C01A-2-11-WV-Mon-Natural_S11"              
+###   [9] "C01A-2-12-WV-Mon-Natural_S12"               "C01A-2-7-WV-Mon-Natural_S7"                
+###  [11] "C01A-2-8-WV-Mon-Natural_S8"                 "C01A-2-9-WV-Mon-Natural_S9"                
+###  [13] "C01B-1-1-WV_S13"                            "C01B-1-2-WV_S14"           
 ```
 
 # 15. Set ploidy to 2 (diploid and assign your groupings of interest for downstream analysis. Here, we are interested in 'sites'
@@ -233,6 +232,24 @@ arb_fst
 
 ### What is the output? If you see negative numbers, that means Fst ~0
 
+arb_AMOVA <- poppr.amova(my_genclone, ~region/site, within = TRUE)
+arbsignif <- randtest(arb_AMOVA, nrepet = 999)
+
+### Get various outputs
+striata_AMOVA$results
+striata_AMOVA$componentsofcovariance
+striata_AMOVA$statphi
+arbsignif
+
+### plot the null distributions vs. observed values for each level of variation and their significance
+
+plot(arbsignif)
+
+# Variations within samples   = variation within sites
+# Variations between samples  = variation among sites
+# Variations between Region   = variation among regions (e.g. county/state)
+
+
 ```
 
 # 22. If you have > 2 sites to compare, you can make a nice figure:
@@ -275,7 +292,7 @@ ggplot(data = fst.df, aes(x = Site1, y = Site2, fill = Fst))+
 
 ```
 
-# 23. Conduct Discriminant Analysis of Proncipal Components (DAPC). This will tell you more about population structure and admixture proportions
+# 23. Conduct Discriminant Analysis of Principal Components (DAPC). This will tell you more about population structure and admixture proportions
 
 ```{r}
 
@@ -305,5 +322,31 @@ dapc1 = dapc(arb_gen_sub, arb_gen_sub$pop, n.pca = numPCs, n.da = 3)
 scatter(dapc1, col=c("red","green","blue"), cex = 4)
 
 ### Voila!!!!
+
+```
+
+# 25. Now, let's plot the DAPC ancestry coefficients (structure-like plot)
+
+```{r}
+
+compoplot(dapc1,  lab = rownames(x),  col.pal = rainbow)
+
+```
+
+# 26. A nicer way to present the plot with ggcompoplot
+
+```{r}
+
+install.packages("remotes")
+remotes::install_github("zkamvar/ggcompoplot")
+library(ggcompoplot)
+
+### The initial ancestry plot
+compoplot(dapc1,col="rainbow")
+
+### Organize by site
+ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
+
+# Voila!!
 
 ```
