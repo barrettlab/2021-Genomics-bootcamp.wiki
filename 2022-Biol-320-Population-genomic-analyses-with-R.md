@@ -2,6 +2,10 @@
 
 [A great resource for population genomics in R by Tom Jenkins](https://tomjenkins.netlify.app/tutorials/r-popgen-getting-started/)
 
+[Data file for Lonicera japonica in vcf format](https://github.com/barrettlab/2021-Genomics-bootcamp/blob/main/imputed.vcf)
+
+[Strata file for delimiting individuals, sites, and regions in .txt format](https://github.com/barrettlab/2021-Genomics-bootcamp/blob/main/ljstrata.txt)
+
 
 # 12. Load libraries
 
