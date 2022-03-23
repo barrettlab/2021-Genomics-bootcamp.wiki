@@ -226,15 +226,19 @@ apply(basic_arb$Fis, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
 
 ```
 
-# 21. Run a pairwise Fst analysis:
+# 21. Run a pairwise Fst analysis and Analysis of Molecular Variance (AMOVA):
 
 ```{r}
+
+# 21A. Fst
 
 arb_fst = genet.dist(arb_gen_sub, method = "WC84")
 
 arb_fst
 
 ### What is the output? If you see negative numbers, that means Fst ~0
+
+# 21B. AMOVA: how is the variation partitioned across sites, among individuals within sites, and within diploid individuals?
 
 arb_AMOVA <- poppr.amova(my_genclone, ~region/site, within = TRUE)
 arbsignif <- randtest(arb_AMOVA, nrepet = 999)
@@ -249,9 +253,9 @@ arbsignif
 
 plot(arbsignif)
 
-# Variations within samples   = variation within sites
-# Variations between samples  = variation among sites
-# Variations between Region   = variation among regions (e.g. county/state)
+# Variations within samples   = variation within individuals
+# Variations between samples  = variation among individuals within sites
+# Variations between sites    = variation among sites
 
 
 ```
