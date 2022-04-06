@@ -10,12 +10,12 @@
 # 12. Load libraries
 
 ```{r}
-# install.packages(c("vcfR","poppr","adegenet","ape","mmod","magrittr","hierfstat","pegas","qvalue","ggplot2","plot3D","plotly","igraph","RColorBrewer","grid","R.devices"))
+# install.packages(c("vcfR","poppr","adegenet","ape","mmod","magrittr","hierfstat","pegas","qvalue","ggplot2","plot3D","plotly","igraph","RColorBrewer","grid","R.devices","reshape2"))
 
 library(vcfR); library(poppr); library(adegenet); library(ape); library(mmod); 
 library(magrittr); library(hierfstat); library(pegas); library(qvalue); 
 library(ggplot2); library(plot3D); library(plotly); library(igraph);
-library(RColorBrewer); library(grid); library(R.devices)
+library(RColorBrewer); library(grid); library(R.devices); library(reshape2)
 ```
 
 # 13. Read in your variants file in vcf format
