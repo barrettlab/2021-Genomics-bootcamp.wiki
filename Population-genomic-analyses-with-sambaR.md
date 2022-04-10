@@ -35,6 +35,9 @@ devtools::install_github("mararie/SAMBAR")
 
 source("C:/Analysis/R_analysis/SambaR-master/SAMBAR_v1.06.txt")
 
+### load dependencies
+getpackages()
+
 ### Import data (the raw/bim files here called with prefix "out4", and a geofile.txt, which contains gps coordinates for each individual
 
 importdata(inputprefix="out4",geofile="geofile.txt",allow_edit = TRUE)
