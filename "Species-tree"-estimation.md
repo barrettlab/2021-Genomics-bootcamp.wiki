@@ -50,7 +50,7 @@ ctrl+X and save
 
 Now, run the reroot_trees python script
 
-python reroot_trees.py loci.treefile outgroup.list > rerooted.treefile  
+python3.8 python /data/cbarrett/hybpiper_test/reroot_trees.py loci.treefile outgroup.list > rerooted.treefile  
 ```
 
 
@@ -62,7 +62,7 @@ python reroot_trees.py loci.treefile outgroup.list > rerooted.treefile
 [PhyParts link](https://bitbucket.org/blackrim/phyparts/src/master/)
 
 ```bash
-java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d genes.treefile -m loci_astral.tre -o output_file_phyparts
+java -jar /usr/local/bin/phyparts/target/phyparts-0.0.1-SNAPSHOT-jar-with-dependencies.jar -a 1 -v -d rerooted.treefile -m loci_astral.tre -o output_file_phyparts
 
 ### -a = the type of analysis
 ### -v = verbose
