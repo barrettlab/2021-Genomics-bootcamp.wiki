@@ -72,9 +72,13 @@ p2 <- ggplot(mydf, aes(x = myyear, y = mylat, frame = myyear, cumulative = TRUE)
   theme_minimal() +
   xlab("Year") +
   ylab("Latitude") +
-  theme(text=element_text(size=16, family="Georgia"))
+  theme(text=element_text(size=16, family="Georgia")) +
+  transition_time(myyear) +
+  labs(title = 'Latitude of Lonicera japonica records', subtitle = 'Year: {round(frame_time,0)}')
   p2
-  # anim_save("My_latitude.gif", p2)
+  
+  #save animation as a .gif
+  anim_save("My_latitude.gif", p2)
   
 ###################################################################################
 
@@ -102,6 +106,8 @@ MyMap <- usa +
 MyMap
 
 #save animation as a .gif
-#  anim_save("My_map.gif", JSmap)
+anim_save("My_map.gif", JSmap)
 ```
+![Lj_latitude](https://user-images.githubusercontent.com/35808703/219682314-df3ae2c6-f812-4d8a-b07e-b803f3dcb3c9.gif)
+
 ![Lj_invasion_map](https://user-images.githubusercontent.com/35808703/219674194-3f38f5a5-9d50-4142-8e93-67c33f167f27.gif)
