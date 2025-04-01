@@ -439,7 +439,7 @@ popNames(my_genclone)
 # The command to subset:
 
 arb_gen_sub = popsub(my_genclone, sublist = c("NC-Durham", "MS-Okt", "WV-Mon-Motel"))
-
+arb_gen_sub2 = popsub(my_snpclone, sublist = c("NC-Durham", "MS-Okt", "WV-Mon-Motel"))
 # Literally just copy your population names, use quotes and commas!
 
 # Now, check out your subsetted object:
@@ -536,7 +536,7 @@ apply(basic_arb$Fis, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
 
 ```
 
-# 21. Run a pairwise Fst analysis and Analysis of Molecular Variance (AMOVA):
+# Run a pairwise Fst analysis and Analysis of Molecular Variance (AMOVA):
 
 ```{r}
 
@@ -547,22 +547,37 @@ arb_fst = genet.dist(arb_gen_sub, method = "WC84")
 arb_fst
 
 ### What is the output? If you see negative numbers, that means Fst ~0
+```
 
-# 21B. AMOVA: how is the variation partitioned across sites, among individuals within sites, and within diploid individuals?
+# AMOVA: how is the variation partitioned across sites, among individuals within sites, and within diploid individuals?
 
-arb_AMOVA <- poppr.amova(my_genclone, ~region/site, within = TRUE)
+```{r}
+arb_AMOVA <- poppr.amova(my_snpclone, ~ site)  # For the whole class data
+
+#### ****This step may take a long time, you could cut to 499 reps!
 arbsignif <- randtest(arb_AMOVA, nrepet = 999)
 
 ### Get various outputs
-striata_AMOVA$results
-striata_AMOVA$componentsofcovariance
-striata_AMOVA$statphi
+arb_AMOVA$results
+arb_AMOVA$componentsofcovariance
+arb_AMOVA$statphi
 arbsignif
+
+#### **** Repeat this with arb_gen_sub2 instead of my_snpclone
+
+arb_AMOVA2 <- poppr.amova(arb_gen_sub2 , ~ site)  # For the your group data
+arbsignif2 <- randtest(arb_AMOVA2, nrepet = 999)
+
+### Get various outputs
+arb_AMOVA2$results
+arb_AMOVA2$componentsofcovariance
+arb_AMOVA2$statphi
+arbsignif2
 
 ### plot the null distributions vs. observed values for each level of variation and their significance
 
 plot(arbsignif)
-
+plot(arbsignif2)
 # Variations within samples   = variation within individuals
 # Variations between samples  = variation among individuals within sites
 # Variations between sites    = variation among sites
@@ -570,7 +585,7 @@ plot(arbsignif)
 
 ```
 
-# 22. If you have > 2 sites to compare, you can make a nice figure:
+# If you have > 2 sites to compare, you can make a nice figure:
 
 ```{r}
 # Convert dist object to data.frame
@@ -610,7 +625,7 @@ ggplot(data = fst.df, aes(x = Site1, y = Site2, fill = Fst))+
 
 ```
 
-# 23. Conduct Discriminant Analysis of Principal Components (DAPC). This will tell you more about population structure and admixture proportions
+# Conduct Discriminant Analysis of Principal Components (DAPC). This will tell you more about population structure and admixture proportions
 
 ```{r}
 
@@ -620,7 +635,7 @@ x = tab(arb_gen_sub, NA.method = "mean")
 crossval = xvalDapc(x, arb_gen_sub$pop, result = "groupMean", xval.plot = TRUE)
 crossval$`Number of PCs Achieving Lowest MSE`
 
-### This tells you that keeping 10 PCs is optimal. Think of it this way: how much of the total variation do you need to capture the optimal population structure without overfitting?
+### This tells you that keeping 14 PCs is optimal (Your results will likely differ!). Think of it this way: how much of the total variation do you need to capture the optimal population structure without overfitting?
 
 ```
 
@@ -668,3 +683,61 @@ ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
 # Voila!!
 
 ```
+
+# OK, that's nice, but it does not take full advantage of what DAPC does. 
+
+# Really, we want the analysis to TELL us how many total ancestral genetic clusters there are, then plot these clusters, and plot ancestry proportions of the clusters for our individuals and populations.
+
+```{r}
+# Find the optimal # of clusters
+grp <- find.clusters(my_genclone, max.n.clust=8)
+
+# Choose the optimal # of PCs to retain (press 200 and enter, where the cumulative variance hits a plateau)
+# 200 then enter
+# Now, enter the # of clusters that is optimal, where the BIC values is minimized (lowest). BIC = Bayesian Information Criterion.
+# Press 5, or whatever the lowest values is in the plot
+
+dapc1 <- dapc(my_genclone, grp$grp)
+# Choose the optimal # of PCs to retain (again, press 200 and enter, where the cumulative variance hits a plateau)
+# Then, choose to keep three Discriminant Functio axes (DFs) # press 3 then enter
+
+# This next step plots the clusters along the first 2 DAPCs, but doesn't tell you anything about the population information!
+scatter(dapc1)
+
+# Now, let's plot ancestry coefficients just for you population
+arb_inds <- indNames(arb_gen_sub)  # names of individuals to include
+
+# Extract the posterior (ancestry) probabilities for just those individuals
+posterior_sub <- dapc1$posterior[arb_inds, ]
+
+# Order individuals by population (optional)
+ord <- order(arb_gen_sub$pop)
+posterior_ord <- posterior_sub[ord, ]
+labels_ord <- arb_gen_sub$pop[ord]
+
+# Set up layout: 2 rows, first for legend (1/4 height), second for plot (3/4)
+layout(matrix(c(1, 2), nrow = 2), heights = c(1, 4))
+
+# Colors for clusters
+cols <- viridis::viridis(ncol(posterior_ord))
+
+# 1. Custom legend (top)
+par(mar = c(0, 0, 1, 0))  # no margins
+plot.new()
+legend("center", legend = colnames(posterior_ord), fill = cols,
+       border = NA, bty = "n", horiz = TRUE, cex = 0.8)
+
+# 2. compoplot (bottom)
+par(mar = c(5, 4, 1, 2))  # reset margins
+compoplot(posterior_ord,
+          col = cols,
+          show.lab = TRUE,
+          lab = labels_ord,
+          legend = FALSE)  # turn off default legend
+
+Voila!!!
+
+```
+
+
+
