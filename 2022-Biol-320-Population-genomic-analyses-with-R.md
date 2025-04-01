@@ -745,7 +745,11 @@ Voila!!!
 ###############################
 
 ```bash
-# install.packages(c("ape","ggtree","dplyr","ggplot2"))
+# install.packages(c("ape","dplyr","ggplot2"))
+# if (!require("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+# BiocManager::install("ggtree")
+
 
 # Load libraries
 library(ape)
