@@ -740,4 +740,43 @@ Voila!!!
 ```
 
 
+###############################
+# Plot tree with selected populations colored
+###############################
 
+```bash
+# install.packages(c("ape","ggtree","dplyr","ggplot2"))
+
+# Load libraries
+library(ape)
+library(ggtree)
+library(dplyr)
+library(ggplot2)
+
+# Step 1: Read in the tree
+tree <- read.tree("Lonicera_FastTree.tre")
+
+# Step 2: Read metadata (3 columns, no headers)
+meta <- read.table("lj_strata.txt", header = FALSE, stringsAsFactors = FALSE)
+colnames(meta) <- c("sample", "population", "group")
+
+# Step 3: List unique populations
+unique(meta$population)
+
+# Step 4: define populations of interest (****change the names to your populations!****)
+pops_of_interest <- c("NC-Durham", "MS-Okt", "TN-Shelby")
+
+# Subset metadata to those
+meta_sub <- meta %>% filter(population %in% pops_of_interest)
+
+# Step 5: Join tip labels to population data
+tree_data <- data.frame(label = tree$tip.label)
+tree_data <- left_join(tree_data, meta_sub, by = c("label" = "sample"))
+
+# Plot with colored tips for selected populations (****change the names to your populations and any colors you want!****)
+ggtree(tree) %<+% tree_data +  # pipe metadata to ggtree
+    geom_tiplab(aes(color = population), size = 2.5, show.legend = TRUE) +
+    scale_color_manual(values = c("NC-Durham" = "red", "MS-Okt" = "blue", "TN-Shelby" = "purple")) +
+    theme_tree2() +
+    ggtitle("Tree with Colored Tip Labels for Selected Populations")
+```
