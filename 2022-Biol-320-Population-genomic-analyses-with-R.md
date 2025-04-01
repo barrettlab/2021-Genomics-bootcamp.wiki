@@ -359,7 +359,24 @@ ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
 
 ```
 
+
+
+
 # Loading data updated for 2025 class!
+
+
+## Load libraries
+
+```{r}
+# install.packages(c("vcfR","poppr","adegenet","ape","mmod","magrittr","hierfstat","pegas","qvalue","ggplot2","plot3D","plotly","igraph","RColorBrewer","grid","R.devices","reshape2"))    # Remove leading pound sign (#) to install, otherwise read as a comment
+
+library(vcfR); library(poppr); library(adegenet); library(ape); library(mmod); 
+library(magrittr); library(hierfstat); library(pegas); library(qvalue); 
+library(ggplot2); library(plot3D); library(plotly); library(igraph);
+library(RColorBrewer); library(grid); library(R.devices); library(reshape2)
+```
+
+## Read in data, metadata, set strata
 
 ```{r}
 filtered_vcf <- read.vcfR("lonicera_snps_tassel_2025.vcf")
@@ -384,12 +401,269 @@ splitStrata(my_genind) <- ~individual/site
 my_snpclone <- poppr::as.snpclone(my_genlight)
 my_genclone <- poppr::as.genclone(my_genind)
 ```
+## Check out the my_genclone object
+```bash
+my_genclone
+
+
+###   This is a genclone object
+###   -------------------------
+###   Genotype information:
+###   
+###      216 original multilocus genotypes 
+###      216 diploid individuals
+###      220 codominant loci
+###   
+###   Population information:
+###   
+###        3 strata - Individual, Locality, Region
+###       37 populations defined - urban, natural, midlat, ..., littlefalls, starcity, uffington
+```
+
+## Subset your data so only your sites are included:
 
 ```{r}
-# install.packages(c("vcfR","poppr","adegenet","ape","mmod","magrittr","hierfstat","pegas","qvalue","ggplot2","plot3D","plotly","igraph","RColorBrewer","grid","R.devices","reshape2"))    # Remove leading pound sign (#) to install, otherwise read as a comment
 
-library(vcfR); library(poppr); library(adegenet); library(ape); library(mmod); 
-library(magrittr); library(hierfstat); library(pegas); library(qvalue); 
-library(ggplot2); library(plot3D); library(plotly); library(igraph);
-library(RColorBrewer); library(grid); library(R.devices); library(reshape2)
+#Check out the different sites across all the triad data and choose yours
+
+popNames(my_genclone)
+
+# output:
+
+ [1] "NC-Durham"            "MS-Okt"               "WV-Mon-Motel"         "WV-Mon-Granville-Is" 
+ [5] "WV-Mon-Ackerman"      "WV-Mon-Waterplant"    "WV-Mon-CheatLake"     "PA-Lawrence"         
+ [9] "WV-Mon-MtValleyApts"  "WV-Mon-LittleFalls"   "WV-Mar-Glendale"      "WV-Mon-WestRun"      
+[13] "PA-Wes-Greensburg"    "WV-Mon-GrantSt"       "WV-Mon-OutlookSt"     "WV-Mon-RailTrail"    
+[17] "WV-Mon-KreppsPark"    "WV-Mon-Sabraton"      "WV-Mon-WestRunRd2"    "WV-Mon-RailTrail2"   
+[21] "WV-Mon-Arboretum"     "WV-Mon-RailTrail3"    "WV-Mon-Fallingrun"    "WV-Mon-SabratonRT"   
+[25] "WV-Mon-GuthrieLoop"   "WV-Mon-UniversityAve" "TN-Shelby" 
+
+
+# The command to subset:
+
+arb_gen_sub = popsub(my_genclone, sublist = c("NC-Durham", "MS-Okt", "WV-Mon-Motel"))
+
+arb_gen_sub
+
+# Output:
+This is a genclone object
+-------------------------
+Genotype information:
+
+     24 original multilocus genotypes 
+     24 diploid individuals
+   2185 codominant loci
+
+Population information:
+
+      2 strata - individual, site
+      3 populations defined - NC-Durham, MS-Okt, WV-Mon-Motel
+```
+
+# 18. Get some basic stats on your subsampled data:
+
+```{r}
+
+# number of alleles per locus
+table(arb_gen_sub$loc.fac)
+
+# sample size for each site
+summary(arb_gen_sub$pop)
+
+# allelic richness per site (total class data, then go find your sites)
+
+allelic.richness(genind2hierfstat(my_genind))$Ar %>%
+  apply(MARGIN = 2, FUN = mean) %>% 
+  round(digits = 3)
+
+# observed heterozygosity
+
+basic_arb = basic.stats(arb_gen_sub, diploid = TRUE)
+Ho_arb = apply(basic_arb$Ho, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
+  round(digits = 2)
+Ho_arb
+
+# expected heterozygosity
+He_arb = apply(basic_arb$Hs, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
+  round(digits = 2)
+He_arb
+```
+
+
+# 19. Make a nice figure comparing Ho and He across sites:
+
+```{r}
+Het_arb_df = data.frame(Site = names(Ho_arb), Ho = Ho_arb, He = He_arb) %>%
+  melt(id.vars = "Site")
+
+custom_theme = theme(
+  axis.text.x = element_text(size = 20, angle = 90, vjust = 0.5, face = "bold"),
+  axis.text.y = element_text(size = 20),
+  axis.title.y = element_text(size = 20),
+  axis.title.x = element_blank(),
+  axis.line.y = element_line(size = 1),
+  legend.title = element_blank(),
+  legend.text = element_text(size = 20),
+  panel.grid = element_blank(),
+  panel.background = element_blank(),
+  plot.title = element_text(hjust = 0.5, size = 20, face="bold")
+  )
+
+# Italic label
+hetlab.o = expression(italic("H")[o])
+hetlab.e = expression(italic("H")[e])
+
+ggplot(data = Het_arb_df, aes(x = Site, y = value, fill = variable))+
+  geom_bar(stat = "identity", position = position_dodge(width = 0.6), colour = "black")+
+  scale_y_continuous(expand = c(0,0), limits = c(0,0.50))+
+  scale_fill_manual(values = c("dodgerblue", "red"), labels = c(hetlab.o, hetlab.e))+
+  ylab("Heterozygosity")+
+  ggtitle("Observed and expected heterozygosity for Lonicera japonica")+
+  custom_theme
+
+```
+
+# 20. Calculate mean Fis across all sites
+
+```{r}
+
+# positive Fis = excess of homozygotes
+# negative Fis = excess of heterozygotes
+
+apply(basic_arb$Fis, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
+  round(digits = 3)
+
+```
+
+# 21. Run a pairwise Fst analysis and Analysis of Molecular Variance (AMOVA):
+
+```{r}
+
+# 21A. Fst
+
+arb_fst = genet.dist(arb_gen_sub, method = "WC84")
+
+arb_fst
+
+### What is the output? If you see negative numbers, that means Fst ~0
+
+# 21B. AMOVA: how is the variation partitioned across sites, among individuals within sites, and within diploid individuals?
+
+arb_AMOVA <- poppr.amova(my_genclone, ~region/site, within = TRUE)
+arbsignif <- randtest(arb_AMOVA, nrepet = 999)
+
+### Get various outputs
+striata_AMOVA$results
+striata_AMOVA$componentsofcovariance
+striata_AMOVA$statphi
+arbsignif
+
+### plot the null distributions vs. observed values for each level of variation and their significance
+
+plot(arbsignif)
+
+# Variations within samples   = variation within individuals
+# Variations between samples  = variation among individuals within sites
+# Variations between sites    = variation among sites
+
+
+```
+
+# 22. If you have > 2 sites to compare, you can make a nice figure:
+
+```{r}
+# Convert dist object to data.frame
+fst.matrix = as.matrix(arb_fst)
+ind = which( upper.tri(fst.matrix), arr.ind = TRUE)
+fst.df = data.frame(Site1 = dimnames(fst.matrix)[[2]][ind[,2]],
+                    Site2 = dimnames(fst.matrix)[[1]][ind[,1]],
+                    Fst = fst.matrix[ ind ] %>% round(digits = 3))
+
+# Convert minus values to zero
+fst.df$Fst[fst.df$Fst < 0] = 0
+
+# Print data.frame summary
+fst.df %>% str
+
+# Fst italic label
+fst.label = expression(italic("F")[ST])
+
+# Extract middle Fst value for gradient argument
+mid = max(fst.df$Fst) / 2
+
+# Plot heatmap
+ggplot(data = fst.df, aes(x = Site1, y = Site2, fill = Fst))+
+  geom_tile(colour = "black")+
+  geom_text(aes(label = Fst), color="black", size = 10)+
+  scale_fill_gradient2(low = "dodgerblue", mid = "pink", high = "red", midpoint = mid, name = fst.label, limits = c(0, max(fst.df$Fst)), breaks = c(0, 0.05, 0.10, 0.15))+
+  scale_x_discrete(expand = c(0,0))+
+  scale_y_discrete(expand = c(0,0), position = "right")+
+  theme(axis.text = element_text(colour = "black", size = 20, face = "bold"),
+        axis.title = element_blank(),
+        panel.grid = element_blank(),
+        panel.background = element_blank(),
+        legend.position = "right",
+        legend.title = element_text(size = 20, face = "bold"),
+        legend.text = element_text(size = 20)
+        )
+
+```
+
+# 23. Conduct Discriminant Analysis of Principal Components (DAPC). This will tell you more about population structure and admixture proportions
+
+```{r}
+
+# Perform cross validation to find the optimal number of PCs to retain in DAPC
+set.seed(123)
+x = tab(arb_gen_sub, NA.method = "mean")
+crossval = xvalDapc(x, arb_gen_sub$pop, result = "groupMean", xval.plot = TRUE)
+crossval$`Number of PCs Achieving Lowest MSE`
+
+### This tells you that keeping 10 PCs is optimal. Think of it this way: how much of the total variation do you need to capture the optimal population structure without overfitting?
+
+```
+
+# 24. Visualize the DAPC plot (scatter)
+
+```{r}
+
+### Run the DAPC analysis
+
+numPCs = as.numeric(crossval$`Number of PCs Achieving Lowest MSE`)
+dapc1 = dapc(arb_gen_sub, arb_gen_sub$pop, n.pca = numPCs, n.da = 3)
+
+### Here is where you plot the results
+### You can change the colors to anything you want to (col = c())
+### You can also change the point size (cex = )
+
+scatter(dapc1, col=c("red","green","blue"), cex = 4)
+
+### Voila!!!!
+
+```
+
+# 25. Now, let's plot the DAPC ancestry coefficients (structure-like plot)
+
+```{r}
+
+compoplot(dapc1,  lab = rownames(x),  col.pal = rainbow)
+
+```
+
+# 26. A nicer way to present the plot with ggcompoplot
+
+```{r}
+
+install.packages("remotes")
+remotes::install_github("zkamvar/ggcompoplot")
+library(ggcompoplot)
+
+### The initial ancestry plot
+compoplot(dapc1,col="rainbow")
+
+### Organize by site
+ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
+
+# Voila!!
+
 ```
