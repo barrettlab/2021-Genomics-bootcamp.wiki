@@ -366,6 +366,9 @@ filtered_vcf <- read.vcfR("lonicera_snps_tassel_2025.vcf")
 
 pop_data <- read.table("lj_strata.txt", sep = "\t", header = FALSE)
 
+my_genlight <- vcfR2genlight(filtered_vcf)
+my_genind <- vcfR2genind(filtered_vcf)
+
 ploidy(my_genlight) <- 2; 
 ploidy(my_genind) <- 2;
 pop(my_genlight) <- pop_data$V2;
