@@ -384,3 +384,12 @@ splitStrata(my_genind) <- ~individual/site
 my_snpclone <- poppr::as.snpclone(my_genlight)
 my_genclone <- poppr::as.genclone(my_genind)
 ```
+
+```{r}
+# install.packages(c("vcfR","poppr","adegenet","ape","mmod","magrittr","hierfstat","pegas","qvalue","ggplot2","plot3D","plotly","igraph","RColorBrewer","grid","R.devices","reshape2"))    # Remove leading pound sign (#) to install, otherwise read as a comment
+
+library(vcfR); library(poppr); library(adegenet); library(ape); library(mmod); 
+library(magrittr); library(hierfstat); library(pegas); library(qvalue); 
+library(ggplot2); library(plot3D); library(plotly); library(igraph);
+library(RColorBrewer); library(grid); library(R.devices); library(reshape2)
+```
