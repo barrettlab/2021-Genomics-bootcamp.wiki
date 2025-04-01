@@ -368,8 +368,8 @@ pop_data <- read.table("lj_strata.txt", sep = "\t", header = FALSE)
 
 ploidy(my_genlight) <- 2; 
 ploidy(my_genind) <- 2;
-pop(my_genlight) <- pop_data$V3;
-pop(my_genind) <- pop_data$V3
+pop(my_genlight) <- pop_data$V2;
+pop(my_genind) <- pop_data$V2
 
 samplingstrata <- as.data.frame(pop_data$V3);
 strata(my_genlight) <- samplingstrata;
