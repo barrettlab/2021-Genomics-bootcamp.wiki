@@ -359,11 +359,7 @@ ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
 
 ```
 
-
-
-
-# Loading data updated for 2025 class!
-
+# START 2025 Instructions HERE!!!!!
 
 ## Load libraries
 
@@ -405,19 +401,20 @@ my_genclone <- poppr::as.genclone(my_genind)
 ```bash
 my_genclone
 
+This is a genclone object
+-------------------------
+Genotype information:
 
-###   This is a genclone object
-###   -------------------------
-###   Genotype information:
-###   
-###      216 original multilocus genotypes 
-###      216 diploid individuals
-###      220 codominant loci
-###   
-###   Population information:
-###   
-###        3 strata - Individual, Locality, Region
-###       37 populations defined - urban, natural, midlat, ..., littlefalls, starcity, uffington
+    364 original multilocus genotypes 
+    364 diploid individuals
+   2185 codominant loci
+
+Population information:
+
+      2 strata - individual, site
+     27 populations defined - 
+NC-Durham, MS-Okt, WV-Mon-Motel, ..., WV-Mon-GuthrieLoop, WV-Mon-UniversityAve, TN-Shelby
+
 ```
 
 ## Subset your data so only your sites are included:
@@ -443,6 +440,10 @@ popNames(my_genclone)
 
 arb_gen_sub = popsub(my_genclone, sublist = c("NC-Durham", "MS-Okt", "WV-Mon-Motel"))
 
+# Literally just copy your population names, use quotes and commas!
+
+# Now, check out your subsetted object:
+
 arb_gen_sub
 
 # Output:
@@ -460,7 +461,7 @@ Population information:
       3 populations defined - NC-Durham, MS-Okt, WV-Mon-Motel
 ```
 
-# 18. Get some basic stats on your subsampled data:
+# Get some basic stats on your subsampled data:
 
 ```{r}
 
@@ -490,7 +491,7 @@ He_arb
 ```
 
 
-# 19. Make a nice figure comparing Ho and He across sites:
+# Make a nice figure comparing Ho and He across sites:
 
 ```{r}
 Het_arb_df = data.frame(Site = names(Ho_arb), Ho = Ho_arb, He = He_arb) %>%
@@ -523,7 +524,7 @@ ggplot(data = Het_arb_df, aes(x = Site, y = value, fill = variable))+
 
 ```
 
-# 20. Calculate mean Fis across all sites
+# Calculate mean Fis across all sites
 
 ```{r}
 
@@ -539,7 +540,7 @@ apply(basic_arb$Fis, MARGIN = 2, FUN = mean, na.rm = TRUE) %>%
 
 ```{r}
 
-# 21A. Fst
+# Calculate Weir & Cockeram (1984) metric of Fst, which measures population differentiation between all population pairs
 
 arb_fst = genet.dist(arb_gen_sub, method = "WC84")
 
