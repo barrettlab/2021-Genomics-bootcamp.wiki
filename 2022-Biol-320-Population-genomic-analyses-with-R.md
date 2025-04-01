@@ -358,3 +358,26 @@ ggcompoplot(dapc1, arb_gen_sub,col=3) + theme(axis.text.x = element_blank())
 # Voila!!
 
 ```
+
+# Loading data updated for 2025 class!
+
+```{r}
+filtered_vcf <- read.vcfR("lonicera_snps_tassel_2025.vcf")
+
+pop_data <- read.table("lj_strata.txt", sep = "\t", header = FALSE)
+
+ploidy(my_genlight) <- 2; 
+ploidy(my_genind) <- 2;
+pop(my_genlight) <- pop_data$V3;
+pop(my_genind) <- pop_data$V3
+
+samplingstrata <- as.data.frame(pop_data$V3);
+strata(my_genlight) <- samplingstrata;
+strata(my_genind) <- samplingstrata;
+splitStrata(my_genlight) <- ~individual/site;
+splitStrata(my_genind) <- ~individual/site
+
+
+my_snpclone <- poppr::as.snpclone(my_genlight)
+my_genclone <- poppr::as.genclone(my_genind)
+```
