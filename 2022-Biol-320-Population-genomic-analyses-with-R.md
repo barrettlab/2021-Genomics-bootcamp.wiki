@@ -8,6 +8,8 @@
 
 # [Link to 2025 Tutorial](https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/2022-Biol-320-Population-genomic-analyses-with-R#start-2025-instructions-here)
 
+## [Link to tree plotting with colored tips](https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/2022-Biol-320-Population-genomic-analyses-with-R#plot-tree-with-selected-populations-colored)
+
 # 12. Load libraries
 
 ```{r}
