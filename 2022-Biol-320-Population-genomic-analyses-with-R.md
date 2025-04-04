@@ -6,6 +6,7 @@
 
 [Strata file for delimiting individuals, sites, and regions in .txt format](https://github.com/barrettlab/2021-Genomics-bootcamp/blob/main/ljstrata.txt)
 
+# [Link to 2025 Tutorial](https://github.com/barrettlab/2021-Genomics-bootcamp/wiki/2022-Biol-320-Population-genomic-analyses-with-R#start-2025-instructions-here)
 
 # 12. Load libraries
 
